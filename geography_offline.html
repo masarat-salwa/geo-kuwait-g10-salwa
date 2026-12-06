@@ -132,6 +132,7 @@ body.home #view{padding:0}
 .cmp-table th,.cmp-table td{border:1px solid var(--line);padding:.55rem .7rem;text-align:right;vertical-align:top;line-height:1.65}
 .cmp-table th{background:#f3e6d6;color:var(--brown)}
 .cmp-table td:first-child{font-weight:800;color:var(--uc);width:30%;white-space:nowrap}
+.fig .map-key,.hm-map .map-key{margin-top:.55rem}
 @media (max-width:700px){
   .cmp-cols{grid-template-columns:1fr}
   .cmp-table td:first-child{white-space:normal;width:auto}
@@ -325,6 +326,37 @@ body.home #view{padding:0}
   .vcard h4{font-size:1.3rem}.vcard p{font-size:1.15rem}
   .witness2{grid-template-columns:1fr}
   .w-body{padding:1.2rem}
+}
+
+/* مفتاح الخريطة — كبير ومقروء على السبورة */
+.map-key{background:#fffaf2;border:2px solid #e4d3bb;border-radius:1rem;padding:.85rem 1rem 1rem;margin:.8rem 0;text-align:right;color:#2a1c12}
+.map-key-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .8rem;margin-bottom:.55rem}
+.map-key-h b{font-size:1.25rem;color:var(--brown,#7a3b1e)}
+.map-key-h span{font-size:1.02rem;color:#5a3a28;font-weight:700}
+.map-key-gh{font-weight:800;color:#9b3b2e;width:100%;margin:.35rem 0 .15rem;font-size:1.02rem}
+.map-key-g{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem}
+.map-key-g span{display:inline-flex;align-items:center;gap:.45rem;font-size:1.08rem;font-weight:700;line-height:1.4}
+.map-key-src{margin-top:.55rem;font-size:.92rem;color:#7a5a40}
+.map-key i{flex:0 0 auto;display:inline-block;box-sizing:border-box;vertical-align:middle}
+.mk-dot{width:1.05rem;height:1.05rem;border-radius:50%;background:var(--mc);border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.mk-num{width:1.25rem;height:1.25rem;border-radius:50%;background:var(--mc);color:#fff;font-size:.7rem;font-weight:800;font-style:normal;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+.mk-sq{width:1rem;height:1rem;background:var(--mc);border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.mk-sq.empty{background:#fff;border:2px solid var(--mc);box-shadow:none}
+.mk-tri{width:0;height:0;border-left:.55rem solid transparent;border-right:.55rem solid transparent;border-bottom:1rem solid var(--mc);filter:drop-shadow(0 0 0 1px rgba(0,0,0,.25))}
+.mk-line{width:1.8rem;height:0;border-top:4px solid var(--mc);border-radius:2px}
+.mk-dash{width:1.9rem;height:0;border-top:4px dashed var(--mc)}
+.mk-lineh{width:1.9rem;height:0;border-top:3px solid var(--mc)}
+.mk-linev{width:0;height:1.15rem;border-right:3px solid var(--mc)}
+.mk-hatch{width:1.7rem;height:.95rem;background:repeating-linear-gradient(-45deg,var(--mc),var(--mc) 2px,transparent 2px,transparent 5px);border:1px solid var(--mc);border-radius:2px}
+.mk-ring{width:1.2rem;height:1.2rem;border:3px dashed var(--mc);border-radius:50%;background:transparent}
+.mk-fill{width:1.15rem;height:.85rem;background:var(--mc);border:1px solid rgba(0,0,0,.25);border-radius:2px}
+.mk-arrow{width:1.7rem;height:.85rem;position:relative}
+.mk-arrow::before{content:"";position:absolute;right:.42rem;top:50%;width:1.15rem;height:4px;background:var(--mc);transform:translateY(-50%);border-radius:2px}
+.mk-arrow::after{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);border:6px solid transparent;border-right:0;border-left:9px solid var(--mc)}
+.fig .map-key,.hm-map .map-key{margin-top:.55rem}
+@media (max-width:700px){
+  .map-key-h b{font-size:1.1rem}
+  .map-key-g span{font-size:1rem}
 }
 </style>
 <style>/* ===== هيكل موقع الجغرافيا: الشريط العلوي، الرئيسية، الشبكة، مختبر الخرائط، الألعاب، العارض، التقويم، أوراق العمل ===== */
@@ -932,6 +964,18 @@ body.home .sitefoot{display:none}
   .gm-mc .b.hi .t{font-size:.72rem;max-height:2.6em}
   .gm-chip.hi .gm-ph{width:3.6rem;height:2.7rem}
 }
+
+.ml-pt.shp-sq{border-radius:2px}
+.ml-pt.shp-sq-empty{border-radius:2px;background:#fff!important;border:3px solid var(--pc,#333)}
+.ml-pt.shp-tri{border-radius:0;width:0;height:0;background:transparent!important;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:18px solid var(--pc,#7a2e9a);box-shadow:none}
+.ml-pt.shp-hatch{border-radius:2px;background:repeating-linear-gradient(-45deg,var(--pc),var(--pc) 2px,#fff 2px,#fff 5px)!important}
+.ml-side .map-key{font-size:.95em;margin-top:.6rem}
+/* المفتاح فوق الخريطة لأن .hm-map قص overflow */
+.hm-map .map-key{position:absolute;left:.55rem;right:.55rem;bottom:.55rem;z-index:3;margin:0;padding:.45rem .7rem .5rem;max-height:46%;overflow:auto;box-shadow:0 .4rem 1.2rem rgba(40,20,8,.28);background:rgba(255,250,242,.96)}
+.hm-map .map-key-h b{font-size:1.05rem}
+.hm-map .map-key-g span{font-size:.95rem}
+.hm-map .map-key-src{margin-top:.3rem;font-size:.8rem}
+
 </style>
 <!-- LESSON-CSS -->
 <style>/* الدراسات الاجتماعية SS101 — دروس الوحدتين الأولى والثانية بأسلوب السرد بالتمرير.
@@ -1368,6 +1412,8 @@ body.home .sitefoot{display:none}
 @media (max-width:760px){.g12-dch .cc{min-width:220px}.g12-dch .bars>div{width:48px}}
 @media (max-width:760px){.g12-dch{--cs:.78}}
 .g12-dch .bars.many>div{width:50px}.g12-dch .bars.many i{width:22px}@media (max-width:760px){.g12-dch .bars.many>div{width:40px}.g12-dch .bars.many i{width:18px}}
+
+.g12-stage .map-key{position:absolute;left:12px;bottom:12px;z-index:5;max-width:min(46%,26rem);margin:0;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 </style>
 <style>/* الجغرافيا — الوحدتان الثالثة والرابعة: صفحات دروس سردية (scrollytelling).
    كل القواعد هنا تحت الجذر .g34 حتى لا تتعارض مع ملفات الآخرين. CSS خالص، يعمل دون اتصال. */
@@ -1785,6 +1831,12 @@ body.home .sitefoot{display:none}
 .g34-stage.narrow .g34-dio .g34d-ltag span{font-size:17px;padding:3px 10px}
 #g44-time .g34-fdim{background:linear-gradient(180deg,rgba(5,14,38,.82),rgba(5,14,38,.9))}
 .g34-dio .g34d-pin{position:relative}.g34-dio .g34d-pin.b span{position:absolute;top:calc(100% + 4px)}
+
+.g34-stage .map-key-slot{position:absolute;left:12px;bottom:12px;z-index:5;max-width:min(46%,30rem);pointer-events:none}
+.g34-stage .map-key{margin:0;box-shadow:0 8px 24px rgba(0,0,0,.22);pointer-events:auto}
+.g34-stage.narrow .map-key-slot{left:8px;right:8px;bottom:auto;top:8px;max-width:none}
+.fig .map-key{margin:.55rem 0 0}
+
 </style>
 </head>
 <body>
@@ -2449,7 +2501,7 @@ R.pan=function(b,st){
   var pins="";Object.keys(b.pins||{}).forEach(function(k){var p=b.pins[k];pins+='<div class="g12-pin" data-pin="'+k+'" style="left:'+p.x+'%;top:'+p.y+'%"><div class="pc"><i class="ldr"></i><span class="g12-dot"></span><span class="lb">'+p.t+(p.s?'<small>'+p.s+'</small>':'')+'</span></div></div>';});
   var svg="";if(b.route){var H=1000/b.ar;svg='<svg viewBox="0 0 1000 '+H.toFixed(1)+'" preserveAspectRatio="none"><path class="rt" d="'+b.route.map(function(p,i){return (i?"L":"M")+(p[0]*10).toFixed(1)+" "+(p[1]*H/100).toFixed(1);}).join(" ")+'"/></svg><i class="g12-rmk"></i>';}
   return (b.h?'<div class="g12-scene-h">'+R.sec({n:b.n,h:b.h,sub:b.sub})+'</div>':'')+
-   '<section class="g12-track" data-scene="'+id+'" style="--k:'+(RM?1:(b.k||(n*.85+1)).toFixed(2))+'"><div class="g12-stage pan"><div class="g12-pan"><div class="g12-world"><img alt="'+esc(b.alt||"")+'" src="'+src(b.src)+'">'+svg+pins+'</div></div><div class="g12-hint">'+(RM?'اضغط «التالي» أو حرّك الشريط':'مرّر للأسفل أو اضغط «شغّل»')+'</div>'+hud(n)+'</div></section>';};
+   '<section class="g12-track" data-scene="'+id+'" style="--k:'+(RM?1:(b.k||(n*.85+1)).toFixed(2))+'"><div class="g12-stage pan"><div class="g12-pan"><div class="g12-world"><img alt="'+esc(b.alt||"")+'" src="'+src(b.src)+'">'+svg+pins+'</div></div>'+(b.legend&&window.GEO_LEGEND?window.GEO_LEGEND.html(b.legend):'')+'<div class="g12-hint">'+(RM?'اضغط «التالي» أو حرّك الشريط':'مرّر للأسفل أو اضغط «شغّل»')+'</div>'+hud(n)+'</div></section>';};
 
 /* مجسّم ثلاثي الأبعاد: خريطة عائمة + طبقات بيانات + بطاقات رسوم + نقاط نابضة */
 R.dio=function(b,st){
@@ -2867,7 +2919,7 @@ reg({id:"2-1",unit:2,pages:[38,41],
   {t:"p",big:1,x:"لا يمكن التعرف إلى تاريخ الأمم والحضارات القديمة إلا من خلال **ما تركته من آثار وشواهد مادية**، وتُعد ==الاكتشافات والتنقيبات الأثرية== من أهم الوسائل التي تساعد الباحثين على فهم حياة الإنسان وأنشطته وأساليب معيشته في الماضي."},
   {t:"def",k:"الحضارة",x:"هي كل ما يطرأ على المجتمع من **تقدم ورقي** في جميع نواحي الحياة ==الروحية والمادية==."},
   {t:"p",x:"كشفت التنقيبات الأثرية في دولة الكويت عن **مواقع ومستوطنات بشرية** تعود إلى عصور مختلفة، تركت بصماتها عبر آلاف السنين، وأظهرت ==مكانة الكويت التاريخية ومسيرتها الحضارية== في المنطقة."},
-  {t:"pan",n:"شكل (4)",h:"جولة على *خريطة* المواقع الأثرية",sub:"مرّر لتتنقّل الكاميرا بين المواقع كما وردت في الدرس.",src:"map_sites.jpg",ar:1.2467,alt:"المناطق الأثرية والتاريخية في دولة الكويت",
+  {t:"pan",n:"شكل (4)",legend:"archaeo",h:"جولة على *خريطة* المواقع الأثرية",sub:"مرّر لتتنقّل الكاميرا بين المواقع كما وردت في الدرس.",src:"map_sites.jpg",ar:1.2467,alt:"المناطق الأثرية والتاريخية في دولة الكويت",
    pins:{sub:{x:58.7,y:35.3,t:"الصبية",s:"حضارة العُبيد",dx:-120,dy:-56},fai:{x:81.4,y:40.5,t:"جزيرة فيلكا",s:"إيكاروس • الهلنستية",dx:-30,dy:-80},kaz:{x:53,y:43.5,t:"كاظمة",s:"ذات السلاسل 633م",dx:-140,dy:46},war:{x:63,y:66.5,t:"وارة",s:"أوارة قديمًا",dx:110,dy:40},
      sad:{x:44.6,y:52.7,t:"السادة",s:"السيدان قديمًا",dx:-120,dy:20},dbd:{x:38,y:60.6,t:"الدبدبة",s:"الدو قديمًا",dx:-100,dy:60},sha:{x:8.9,y:55.6,t:"الشقايا",s:"الشجي قديمًا",dx:100,dy:-55},hum:{x:19.5,y:37.6,t:"حومة",s:"حومان قديمًا",dx:100,dy:-50}},
    stops:[
@@ -2910,7 +2962,7 @@ reg({id:"2-2",unit:2,pages:[42,45],
  blocks:[
   {t:"p",big:1,x:"شهدت منطقة الخليج العربي عبر تاريخها العديد من **الهجرات العربية** التي أسهمت في نشأة المدن واستقرار السكان، ومن أبرزها ==هجرة العتوب إلى أرض الكويت==."},
   {t:"def",k:"العتوب",x:"اسم مشتق من الفعل **«عتب»** أي ارتحل وانتقل من مكان إلى آخر، وهو ==حلف أسري== ضم عددًا من الأسر العربية، من أبرزها: آل صباح وآل خليفة وآل الجلاهمة."},
-  {t:"pan",n:"شكل (7)",h:"تتبّع *رحلة* العتوب",sub:"من الهدار في نجد إلى القرين (دولة الكويت حاليًا).",src:"map_utub.jpg",ar:1.3821,alt:"خط سير رحلة العتوب",
+  {t:"pan",n:"شكل (7)",legend:"utub",h:"تتبّع *رحلة* العتوب",sub:"من الهدار في نجد إلى القرين (دولة الكويت حاليًا).",src:"map_utub.jpg",ar:1.3821,alt:"خط سير رحلة العتوب",
    route:[[41.5,51.8],[47,51.6],[53,50.6],[58.5,48.6],[62.5,45.6],[64.7,41.8],[67.2,36.3],[66.6,30],[65.2,24.8],[61.7,19.6],[57.5,17.8],[54.9,17.4]],
    pins:{had:{x:41.5,y:51.8,t:"الهدار",s:"نجد • قصر صبحا",dx:-110,dy:60},far:{x:64.7,y:41.8,t:"الفريحة",s:"قطر • نحو 50 عامًا",dx:120,dy:40},qur:{x:54.9,y:17.4,t:"القرين",s:"الكويت حاليًا",dx:-110,dy:-40}},
    stops:[
@@ -3107,9 +3159,10 @@ window.GEO_U12={ids:Object.keys(DATA)};
   /* ---------------- أدوات التأليف ---------------- */
   var H = {
     img: function(p){ return src(p); },
-    fig: function(p,cap,alt,page,cls){
+    fig: function(p,cap,alt,page,cls,legend){
       return '<figure class="fig rv '+(cls||'')+'"><img src="'+src(p)+'" alt="'+(alt||cap||'')+'" loading="lazy" decoding="async">'+
-        (cap?'<figcaption>'+cap+(page?' · <a href="#book/'+page+'" data-book="'+page+'">الكتاب ص '+page+'</a>':'')+'</figcaption>':'')+'</figure>'; },
+        (cap?'<figcaption>'+cap+(page?' · <a href="#book/'+page+'" data-book="'+page+'">الكتاب ص '+page+'</a>':'')+'</figcaption>':'')+
+        (legend&&window.GEO_LEGEND?window.GEO_LEGEND.html(legend):'')+'</figure>'; },
     /* شكل من الكتاب مع خطوط إرشاد: pts=[[x,y,label,lx,ly],...] بالنِّسب */
     anno: function(p,cap,page,pts,alt){
       var svg='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+pts.map(function(q){return '<line x1="'+q[0]*100+'" y1="'+q[1]*100+'" x2="'+q[3]*100+'" y2="'+q[4]*100+'"/>';}).join('')+'</svg>';
@@ -3206,6 +3259,7 @@ window.GEO_U12={ids:Object.keys(DATA)};
         (im.rects||[]).map(function(r){ return '<div class="rect" data-ov="'+r.id+'" style="left:'+r.x*100+'%;top:'+r.y*100+'%;width:'+r.w*100+'%;height:'+r.h*100+'%;opacity:0;'+(r.style||'')+'"></div>'; }).join('')+'</div>'; }).join('');
     return H.track(id,cfg.len||cfg.stops.length*0.9,
       worlds+'<svg class="g34-svg" aria-hidden="true"></svg><div class="g34-pins"></div>'+
+      '<div class="map-key-slot">'+(cfg.legend&&window.GEO_LEGEND?window.GEO_LEGEND.html(cfg.legend):'')+'</div>'+
       '<aside class="g34-panel glass"><div class="g34-pb"><div class="cnt"></div><h3></h3><div class="tx"></div><div class="ph"></div></div><div class="g34-dots">'+cfg.stops.map(function(){return '<i></i>';}).join('')+'</div>'+H.ctl()+'</aside>'+H.hint(cfg.hint),cfg.label);
   }
   function tourInit(stage,cfg){
@@ -3222,11 +3276,19 @@ window.GEO_U12={ids:Object.keys(DATA)};
       labEls=[].slice.call(pins.children);
       labEls.forEach(function(el){ el._w=el.offsetWidth; el._h=el.offsetHeight; });
     }
+    function setLegend(s){
+      var id=(s&&s.legend)||cfg.legend||"";
+      var slot=stage.querySelector(".map-key-slot"); if(!slot) return;
+      if(slot.getAttribute("data-id")===id) return;
+      slot.setAttribute("data-id",id);
+      slot.innerHTML=(id&&window.GEO_LEGEND)?window.GEO_LEGEND.html(id):"";
+    }
     function layout(w,h){
       W=w;Hh=h; narrow = W<760 || W/Hh<1.05;
       stage.classList.toggle("narrow",narrow);
-      if(narrow){ free={x:6,y:6,w:W-12,h:Hh*0.53}; }
-      else { var pw=Math.min(410,W*0.36)+30; free={x:14,y:14,w:W-pw-28,h:Hh-28}; }
+      var hasKey=!!(cfg.legend||(cfg.stops||[]).some(function(s){return s.legend;}));
+      if(narrow){ var lh=hasKey?128:0; free={x:6,y:6+lh,w:W-12,h:Math.max(120,Hh*0.53-lh)}; }
+      else { var pw=Math.min(410,W*0.36)+30, lh=hasKey?136:0; free={x:14,y:14,w:W-pw-28,h:Hh-28-lh}; }
       if(cur>=0){ var c=cur; cur=-1; setPanel(c); cur=c; }
     }
     function cam(s){ var im=cfg.imgs[s.im||0]; var fit=Math.min(free.w/im.w,free.h/im.h)*0.97; var sc=fit*(s.z||1);
@@ -3235,7 +3297,7 @@ window.GEO_U12={ids:Object.keys(DATA)};
       var pos=N>1?tp*(N-1):0, i=Math.min(N-2,Math.floor(pos)); if(i<0) i=0;
       var k=N>1?pos-i:0, A=cfg.stops[i], B=cfg.stops[Math.min(N-1,i+1)];
       var act=Math.round(pos), dist=Math.abs(pos-act), alpha=1-smooth((dist-0.12)/0.26);
-      if(act!==cur){ cur=act; setPanel(act); }
+      if(act!==cur){ cur=act; setPanel(act); setLegend(cfg.stops[act]); }
       var ca,ops=worlds.map(function(){return 0;});
       if((A.im||0)===(B.im||0)){
         var e=smooth((k-0.28)/0.44), za=A.z||1, zb=B.z||1;
@@ -3415,6 +3477,7 @@ window.GEO_U12={ids:Object.keys(DATA)};
         '<div class="g34d-shadow"></div><div class="g34d-slab f"></div><div class="g34d-slab r"></div><div class="g34d-slab l"></div><div class="g34d-slab b"></div>'+
         '<img class="g34d-top" src="'+src(cfg.tex)+'" alt="'+(cfg.alt||'')+'" decoding="async">'+lay+spots+labs+cards+
       '</div></div><div class="g34d-lead"></div><div class="g34d-info" role="dialog" aria-live="polite"><button type="button" class="x" aria-label="إغلاق">×</button><div class="b"></div></div></div>'+
+      '<div class="map-key-slot">'+(cfg.legend&&window.GEO_LEGEND?window.GEO_LEGEND.html(cfg.legend):'')+'</div>'+
       '<aside class="g34-panel glass"><div class="g34-pb"><div class="cnt"></div><h3></h3><div class="tx"></div></div><div class="g34-dots">'+cfg.steps.map(function(){return '<i></i>';}).join('')+'</div>'+H.ctl()+'</aside>'+
       H.hint(cfg.hint||'مرّر أو اضغط «شغّل» · المس النقاط النابضة'),cfg.label);
   }
@@ -3526,6 +3589,7 @@ window.GEO_U12={ids:Object.keys(DATA)};
     fig12:{src:FG+"f083-076.jpg",w:960,h:877,alt:"شكل (12) حدود دولة الكويت السياسية والمنافذ البرية"},
     fig17:{src:FG+"f094-085.jpg",w:960,h:720,alt:"شكل (17) موقع دولة الكويت بالنسبة لقارة آسيا"},
     fig16:{src:FG+"f094-084.jpg",w:960,h:715,alt:"شكل (16) الموقع الفلكي لدولة الكويت"},
+    winds:{src:A+"winds_map.jpg",w:1051,h:945,alt:"شكل (23) اتجاهات الرياح السائدة التي تهب على دولة الكويت"},
     l33:{src:LI+"l3-3.jpg",w:1280,h:720,alt:"جبال وسهول ووديان وصحراء وساحل"},
     steps:{src:A+"steps_tools.jpg",w:1928,h:816,alt:"خطوات وأدوات الجغرافي"}
   };
@@ -3703,7 +3767,7 @@ window.GEO_U12={ids:Object.keys(DATA)};
         '<div class="two">'+H.fig(A+"bk1.jpg","<b>الحدود الطبيعية:</b> تعتمد على مظاهر طبيعية (الجبال، الأنهار، البحار، الصحاري)، وتتميز بسهولة تحديدها أحيانًا ووضوحها الطبيعي.","الحدود الطبيعية",81,"contain")+
         H.fig(A+"bk2.jpg","<b>الحدود البشرية:</b> يضعها الإنسان بالاتفاق بين الدول، وتُرسم على الخرائط وفق المعاهدات الدولية، وتتميز بإمكانية تعديلها أو إعادة ترسيمها.","الحدود البشرية",81,"contain")+'</div>'+
       '</div></section>'+
-      tourHTML("g34-ports",{imgs:[IMG.fig12],label:"حدود الكويت ومنافذها",stops:[
+      tourHTML("g34-ports",{imgs:[IMG.fig12],legend:"borders",label:"حدود الكويت ومنافذها",stops:[
         {x:.5,y:.5,z:1,k:"شاهد من دولة الكويت",t:"حدود الكويت السياسية",p:"شكل (12) من الكتاب: الخط الأحمر حدود الدولة، والنقاط الزرقاء <b>المنافذ الحدودية</b>. تابع الجولة.",pins:[P(F12(430,320),"دولة الكويت","s")]},
         {x:.4,y:.3,z:1.6,k:"حدود برية",t:"مع جمهورية العراق",p:"من <b>الشمال والشمال الغربي</b>.",arrows:[[F12(60,540)[0],F12(60,540)[1],F12(310,95)[0],F12(310,95)[1],F12(470,45)[0],F12(470,45)[1],F12(660,80)[0],F12(660,80)[1],"c-o"]],pins:[P(F12(150,230),"العراق","e")]},
         {x:.4,y:.75,z:1.6,k:"حدود برية",t:"مع المملكة العربية السعودية",p:"من <b>الجنوب والجنوب الغربي</b>.",arrows:[[F12(60,545)[0],F12(60,545)[1],F12(455,598)[0],F12(455,598)[1],F12(500,720)[0],F12(500,720)[1],F12(545,822)[0],F12(545,822)[1],F12(850,822)[0],F12(850,822)[1],"c-y"]],pins:[P(F12(260,640),"السعودية","s")]},
@@ -3718,7 +3782,7 @@ window.GEO_U12={ids:Object.keys(DATA)};
       '</div></section>'+
       H.witness({bg:FG+"f084-077.jpg",page:82,title:'حدود <span class="acc">تحمي السيادة</span>',q:"كيف تسهم الحدود السياسية في حماية سيادة دولة الكويت وتنظيم علاقتها مع الدول المجاورة؟",
         body:'<p>ترتبط الكويت بحدود برية مع <b>السعودية</b> من الجنوب والجنوب الغربي، و<b>العراق</b> من الشمال والشمال الغربي، ولها <b>حدود بحرية</b> على الخليج العربي. وتعد منافذ <mark>النويصيب والسالمي</mark> (مع السعودية) و<mark>العبدلي</mark> (مع العراق) مراكز مهمة للتجارة والنقل. وقد حرصت الكويت على <b>ترسيم حدودها بالاتفاقيات الدولية</b>.</p>',
-        lesson:"أنواع الحدود السياسية وأهميتها في الأمن والتجارة وتنظيم العلاقات الدولية.",side:H.fig(FG+"f083-076.jpg","شكل (12) حدود دولة الكويت السياسية والمنافذ البرية","",82)})+
+        lesson:"أنواع الحدود السياسية وأهميتها في الأمن والتجارة وتنظيم العلاقات الدولية.",side:H.fig(FG+"f083-076.jpg","شكل (12) حدود دولة الكويت السياسية والمنافذ البرية","",82,"","borders")})+
       H.end(L); },
     scenes:[{id:"g34-ports",type:"tour"}],
     qa:function(L){ return [
@@ -3788,18 +3852,18 @@ window.GEO_U12={ids:Object.keys(DATA)};
         {img:A+"sea2.jpg",h:"صيد الأسماك",p:"<p>نشاط ارتبط بحياة السكان واقتصادهم.</p>"},
         {img:A+"sea3.jpg",h:"الغوص على اللؤلؤ",p:"<p>من أبرز الأنشطة البحرية قديمًا.</p>"}
       ],"3 أنشطة — اسحب جانبيًا")+'</div></section>'+
-      tourHTML("g41-loc",{imgs:[IMG.fig17,IMG.base],label:"جوانب موقع الكويت",stops:[
+      tourHTML("g41-loc",{imgs:[IMG.fig17,IMG.base],legend:"asia",label:"جوانب موقع الكويت",stops:[
         {im:0,x:.5,y:.5,z:1,k:"الموقع النسبي",t:"في قارة آسيا",p:"تقع دولة الكويت في <b>الجزء الجنوبي الغربي من قارة آسيا</b>.",pins:[P(F17(680,290),"قارة آسيا","s"),P(F17(383,345),"الكويت","w")]},
         {im:0,x:.37,y:.5,z:1.9,k:"الموقع النسبي",t:"في شبه الجزيرة العربية",p:"وفي <b>الركن الشمالي الشرقي من شبه الجزيرة العربية</b>.",pins:[P(F17(383,345),"الكويت","n"),P(F17(365,415),"شبه الجزيرة العربية","s")]},
         {im:0,x:.19,y:.68,z:2.1,k:"الموقع النسبي",t:"مساحتها نحو 17,818 كم²",p:"شكل (17): الدائرة تكبّر موقع الكويت بين العراق وإيران والسعودية والخليج العربي.",pins:[P(F17(142,463),"الكويت","w")]},
-        {im:1,x:.5,y:.5,z:1,ov:["iq","sa","coast"],k:"الموقع النسبي",t:"الدول والمسطحات المحيطة",p:"<ul><li><b>الشرق:</b> الخليج العربي</li><li><b>الشمال والشمال الغربي:</b> جمهورية العراق</li><li><b>الجنوب والجنوب الغربي:</b> المملكة العربية السعودية</li></ul>",arrows:[[.5,.3,.42,.08,"c-o"],[.3,.45,.08,.3,"c-o"],[.45,.7,.42,.93,"c-y"],[.25,.66,.06,.72,"c-y"],[.62,.6,.9,.6,"c-b"]],pins:[P([.4,.05],"العراق","s"),P([.4,.9],"السعودية","n"),P([.88,.55],"الخليج العربي","n")]},
-        {im:1,x:.45,y:.5,z:1,k:"الموقع الفلكي",t:"دوائر العرض",p:"تقع الكويت بين دائرتي عرض <b class=\"ltr\">28.6°</b> و<b class=\"ltr\">30.6°</b> شمال خط الاستواء (كما في الكتاب)، فهي ضمن نطاق <mark>المناخ الصحراوي الجاف</mark>: حرارة مرتفعة صيفًا وقلة أمطار شتاءً.",arrows:[[.02,.075,.98,.075,"c-r"],[.02,.95,.98,.95,"c-r"]],pins:[P([.9,.075],"الحد الشمالي","s"),P([.9,.95],"الحد الجنوبي","n")]},
-        {im:1,x:.45,y:.5,z:1,k:"الموقع الفلكي",t:"خطوط الطول",p:"وتقع بين خطَّي طول <b class=\"ltr\">46.30°</b> و<b class=\"ltr\">48.30°</b> شرق جرينتش. ومن خلالها يُحدَّد <b>التوقيت الرسمي</b> لدولة الكويت وموقعها بالنسبة للجهات الشرقية والغربية.",arrows:[[.02,.06,.02,.97,"c-g"],[.82,.06,.82,.97,"c-g"]],pins:[P([.02,.5],"46.30° شرقًا","e"),P([.82,.5],"48.30° شرقًا","w")]}
+        {im:1,x:.5,y:.5,z:1,ov:["iq","sa","coast"],legend:"neighbors",k:"الموقع النسبي",t:"الدول والمسطحات المحيطة",p:"<ul><li><b>الشرق:</b> الخليج العربي</li><li><b>الشمال والشمال الغربي:</b> جمهورية العراق</li><li><b>الجنوب والجنوب الغربي:</b> المملكة العربية السعودية</li></ul>",arrows:[[.5,.3,.42,.08,"c-o"],[.3,.45,.08,.3,"c-o"],[.45,.7,.42,.93,"c-y"],[.25,.66,.06,.72,"c-y"],[.62,.6,.9,.6,"c-b"]],pins:[P([.4,.05],"العراق","s"),P([.4,.9],"السعودية","n"),P([.88,.55],"الخليج العربي","n")]},
+        {im:1,x:.45,y:.5,z:1,legend:"astro",k:"الموقع الفلكي",t:"دوائر العرض",p:"تقع الكويت بين دائرتي عرض <b class=\"ltr\">28.6°</b> و<b class=\"ltr\">30.6°</b> شمال خط الاستواء (كما في الكتاب)، فهي ضمن نطاق <mark>المناخ الصحراوي الجاف</mark>: حرارة مرتفعة صيفًا وقلة أمطار شتاءً.",arrows:[[.02,.075,.98,.075,"c-r"],[.02,.95,.98,.95,"c-r"]],pins:[P([.9,.075],"الحد الشمالي","s"),P([.9,.95],"الحد الجنوبي","n")]},
+        {im:1,x:.45,y:.5,z:1,legend:"astro",k:"الموقع الفلكي",t:"خطوط الطول",p:"وتقع بين خطَّي طول <b class=\"ltr\">46.30°</b> و<b class=\"ltr\">48.30°</b> شرق جرينتش. ومن خلالها يُحدَّد <b>التوقيت الرسمي</b> لدولة الكويت وموقعها بالنسبة للجهات الشرقية والغربية.",arrows:[[.02,.06,.02,.97,"c-g"],[.82,.06,.82,.97,"c-g"]],pins:[P([.02,.5],"46.30° شرقًا","e"),P([.82,.5],"48.30° شرقًا","w")]}
       ]})+
       '<section class="band band-cream"><div class="in">'+H.kick("جوانب الموقع · ص 93")+H.h2('جانبان <span class="acc">رئيسان</span>')+
         '<div class="two">'+H.co("def","1. الموقع الفلكي",'<p>موقع الدولة بالنسبة <b>لدوائر العرض وخطوط الطول</b>.</p><ul><li>دوائر العرض ← <b>المناخ الصحراوي الجاف</b>.</li><li>خطوط الطول ← <b>التوقيت الرسمي</b> والجهات الشرقية والغربية.</li></ul>')+
         H.co("note","2. الموقع النسبي",'<p>موقع الدولة بالنسبة إلى ما يحيط بها من <b>دول ومسطحات مائية ومعالم جغرافية</b>.</p><ul><li>الركن الشمالي الشرقي من شبه الجزيرة العربية.</li><li>الجزء الجنوبي الغربي من قارة آسيا.</li></ul>')+'</div>'+
-        '<div class="two">'+H.fig(FG+"f094-084.jpg","شكل (16) الموقع الفلكي لدولة الكويت","",93)+H.fig(FG+"f094-085.jpg","شكل (17) موقع دولة الكويت بالنسبة لقارة آسيا وشبه الجزيرة العربية والدول المجاورة","",93)+'</div>'+
+        '<div class="two">'+H.fig(FG+"f094-084.jpg","شكل (16) الموقع الفلكي لدولة الكويت","",93,"","astro")+H.fig(FG+"f094-085.jpg","شكل (17) موقع دولة الكويت بالنسبة لقارة آسيا وشبه الجزيرة العربية والدول المجاورة","",93,"","asia")+'</div>'+
       '</div></section>'+
       H.end(L); },
     scenes:[{id:"g41-loc",type:"tour"}],
@@ -3820,7 +3884,7 @@ window.GEO_U12={ids:Object.keys(DATA)};
         H.imp('<p>لوقوع الكويت ضمن <b>البيئة الصحراوية</b> تتنوع مظاهر سطحها بين <b>مرتفعات قليلة الارتفاع وسهول واسعة وأودية جافة</b>، إضافة إلى أشكال صحراوية مثل <b>الخباري والكثبان الرملية</b>، وتظهر على سواحلها <b>الجزر والشواطئ والخلجان والرؤوس والأخوار</b>.</p>')+
         '<div class="tiles rv">'+[["land1","الهضاب"],["land3","السهول"],["land2","التلال"],["land4","الوديان"]].map(function(x,i){ return '<div class="tile" style="--c:'+["#5b3a1a","#2f9a5b","#1f6f8b","#e63b19"][i]+'"><img src="'+src(A+x[0]+".jpg")+'" alt="'+x[1]+'" loading="lazy"><div><span class="n">'+(i+1)+'</span><b>'+x[1]+'</b></div></div>'; }).join('')+'</div><p class="muted rv">شكل (18) المظاهر التضاريسية في دولة الكويت · <a href="#book/95" data-book="95">الكتاب ص 95</a></p>'+
       '</div></section>'+
-      tourHTML("g42-map",{imgs:[IMG.fig19],len:12,label:"جولة على خريطة شكل (19)",hint:"جولة على خريطة الكتاب — مرّر أو اضغط «شغّل»",stops:[
+      tourHTML("g42-map",{imgs:[IMG.fig19],legend:"surface",len:12,label:"جولة على خريطة شكل (19)",hint:"جولة على خريطة الكتاب — مرّر أو اضغط «شغّل»",stops:[
         {x:.5,y:.5,z:1,k:"شكل (19)",t:"خريطة المظاهر والأشكال التضاريسية",p:"هذه خريطة الكتاب نفسها. ينحدر السطح من <b>الغرب</b> إلى <b>الشرق</b> نحو الخليج العربي. تابع 11 محطة.",arrows:[[.12,.5,.35,.5,.55,.55,"c-o"]],pins:[P(F19(130,500),"الغرب: أعلى","n"),P(F19(720,420),"الشرق: الخليج","s")]},
         {x:F19(643,461)[0],y:F19(643,461)[1],z:2.4,k:"1. الهضاب",t:"هضبة الأحمدي",p:"أرض مرتفعة عن سطح البحر، سطحها منبسط نسبيًا وتمتد لمساحة واسعة. تقع في <b>جنوب الكويت</b>، وارتفاعها بين <b>125 – 137 م</b> تقريبًا.",pins:[P(F19(643,461),"هضبة الأحمدي","w","125 – 137 م")]},
         {x:.5,y:.38,z:1.8,k:"2. التلال الشمالية",t:"جال الزور وكراع المرو واللياح",p:"<b>جال الزور</b> حافة صخرية تمتد بمحاذاة الساحل الشمالي الغربي لجون الكويت. وتلال <b>كراع المرو واللياح</b> أقل ارتفاعًا منه، وتمتد باتجاه الشمال الشرقي.",pins:[P(F19(597,280),"تلال جال الزور","n"),P(F19(467,316),"كراع المرو","s"),P(F19(376,271),"اللياح","n")]},
@@ -3873,15 +3937,15 @@ window.GEO_U12={ids:Object.keys(DATA)};
         '<div class="two">'+H.co("imp","الصيف",'<p>تقع الكويت تحت تأثير <b>منخفض الهند الموسمي</b>. ويؤدي ازدياد فرق الضغط بينه وبين المرتفعات الجوية غرب الكويت وحوض البحر المتوسط إلى نشاط <b>الرياح الشمالية الغربية</b> المثيرة للأتربة والرمال والعواصف الترابية.</p>')+
         H.co("note","الشتاء",'<p>تتأثر الكويت بـ<b>المرتفع الجوي الآسيوي</b>، فتسود <b>رياح شمالية باردة وجافة</b> تؤدي إلى انخفاض الحرارة في بعض الأيام.</p>')+'</div>'+
       '</div></section>'+
-      tourHTML("g43-wind",{imgs:[{src:A+"map_base.jpg",w:1600,h:1191,alt:"خريطة دولة الكويت",rects:[{id:"dust",x:0,y:0,w:1,h:1,style:"border:0;border-radius:0;background:radial-gradient(ellipse at 20% 20%,rgba(214,150,70,.55),rgba(214,150,70,.25) 60%,rgba(214,150,70,.1))"},{id:"cloud",x:0,y:0,w:1,h:1,style:"border:0;border-radius:0;background:radial-gradient(ellipse at 85% 80%,rgba(90,110,140,.5),rgba(90,110,140,.15) 60%,transparent)"}]}],label:"الرياح السائدة في الكويت",stops:[
-        {x:.5,y:.5,z:1,k:"ثالثًا · الرياح · ص 101",t:"أنواع الرياح في دولة الكويت",p:"أربعة أنواع. تابع اتجاه كل نوع على الخريطة وخصائصه كما في جدول الكتاب."},
-        {x:.45,y:.45,z:1,k:"1",t:"الرياح الشمالية الغربية",p:"تهب من جهة <b>الشمال الغربي</b>، وهي <b>الرياح السائدة</b> في الكويت. جافة، ونشطة <b>شديدة الحرارة في الصيف</b>، و<b>باردة في الشتاء</b>.",arrows:NW,pins:[P([.2,.22],"شمالية غربية","e")]},
-        {x:.45,y:.45,z:1,ov:["dust"],k:"2",t:"رياح السموم",p:"رياح شمالية غربية <b>جافة</b> تنشط في <b>فصل الصيف</b>، مسببة ارتفاع درجات الحرارة وإثارة <b>العواصف الترابية</b>.",photo:A+"dust_storm.jpg",arrows:[[.06,.1,.36,.42,"c-r"],[.14,.4,.44,.68,"c-r"],[.3,.03,.58,.32,"c-r"],[.02,.25,.3,.55,"c-r"]],pins:[P([.25,.3],"السموم","e","صيفًا")]},
-        {x:.6,y:.55,z:1,ov:["cloud"],k:"3",t:"رياح الكوس (الجنوبية الشرقية)",p:"رياح <b>جنوبية شرقية رطبة ودافئة</b>؛ ترتفع معها نسبة الرطوبة ودرجات الحرارة صيفًا، وتتكاثر السحب وتتساقط الأمطار شتاءً.",arrows:[[.99,.88,.72,.62,"c-b"],[.99,.62,.76,.44,"c-b"],[.9,.98,.66,.78,"c-b"]],pins:[P([.86,.7],"الكوس","w","جنوبية شرقية")]},
-        {x:.5,y:.5,z:1,ov:["cloud","dust"],k:"4",t:"السرايات",p:"عواصف <b>رعدية محلية مفاجئة</b>، تحدث غالبًا من أواخر الربيع حتى أوائل الصيف، مصحوبة بالغبار والرياح القوية والأمطار الغزيرة.",photo:FG+"f103-095.jpg",arrows:[[.35,.3,.45,.42,.4,.5,.52,.6,"c-w"],[.6,.25,.66,.36,.62,.44,.7,.54,"c-w"]],pins:[P([.45,.42],"عاصفة رعدية محلية","n")]}
+      tourHTML("g43-wind",{imgs:[IMG.winds],legend:"winds",label:"الرياح السائدة في الكويت",stops:[
+        {x:.5,y:.5,z:1,k:"ثالثًا · الرياح · ص 101",t:"أنواع الرياح في دولة الكويت",p:"أربعة أنواع كما في جدول الكتاب. الأسهم على <b>خريطة شكل (23)</b> ص 101 تبيّن الاتجاهات السائدة. تابع كل نوع."},
+        {x:.36,y:.34,z:1.7,k:"1",t:"الرياح الشمالية الغربية",p:"تهب من جهة <b>الشمال الغربي</b>، وهي <b>الرياح السائدة</b> في الكويت. جافة، ونشطة <b>شديدة الحرارة في الصيف</b>، و<b>باردة في الشتاء</b>. الأسهم الخضراء على خريطة الكتاب.",pins:[P([.32,.32],"شمالية غربية","s")]},
+        {x:.36,y:.34,z:1.7,k:"2",t:"رياح السموم",p:"رياح شمالية غربية <b>جافة</b> تنشط في <b>فصل الصيف</b>، مسببة ارتفاع درجات الحرارة وإثارة <b>العواصف الترابية</b>. (نفس اتجاه الأسهم الخضراء في شكل 23).",photo:A+"dust_storm.jpg",pins:[P([.32,.32],"السموم","s","صيفًا")]},
+        {x:.72,y:.56,z:1.7,k:"3",t:"رياح الكوس (الجنوبية الشرقية)",p:"رياح <b>جنوبية شرقية رطبة ودافئة</b>؛ ترتفع معها نسبة الرطوبة ودرجات الحرارة صيفًا، وتتكاثر السحب وتتساقط الأمطار شتاءً. الأسهم البرتقالية على خريطة الكتاب.",pins:[P([.74,.56],"الكوس","w","جنوبية شرقية")]},
+        {x:.5,y:.5,z:1,k:"4",t:"السرايات",p:"عواصف <b>رعدية محلية مفاجئة</b>، تحدث غالبًا من أواخر الربيع حتى أوائل الصيف، مصحوبة بالغبار والرياح القوية والأمطار الغزيرة. <span class=\"muted\">لا يظهر لها رمز مستقل على خريطة شكل (23).</span>",photo:FG+"f103-095.jpg"}
       ]})+
       '<section class="band band-imm"><img class="bg" src="'+src(A+"dust_storm.jpg")+'" alt="" loading="lazy"><div class="in">'+H.kick("الرياح كما في الكتاب · ص 101")+H.h2('جدول <span class="acc">الرياح</span>')+
-        H.fig(A+"winds_table.jpg","أنواع الرياح في دولة الكويت","جدول أنواع الرياح",101,"contain")+'</div></section>'+
+        H.fig(A+"winds_map.jpg","شكل (23) اتجاهات الرياح السائدة التي تهب على دولة الكويت","",101,"","winds")+H.fig(A+"winds_table.jpg","أنواع الرياح في دولة الكويت","جدول أنواع الرياح",101,"contain")+'</div></section>'+
       '<section class="band band-cream"><div class="in">'+H.kick("رابعًا · الرطوبة · ص 102")+H.h2('الساحل <span class="acc">أرطب</span>')+
         '<div class="cols"><div>'+H.lead('تزداد الرطوبة في <mark>المناطق الساحلية</mark> المطلة على الخليج العربي خاصة في الصيف، وتقل في <b>المناطق الداخلية الصحراوية</b>.')+'</div>'+
         '<div class="two">'+H.tiles([{h:"المناطق الساحلية",p:"رطوبة أعلى، خاصة صيفًا (قرب المسطح المائي ورياح الكوس الرطبة).",c:"#20b8ff"},{h:"المناطق الداخلية",p:"رطوبة أقل؛ بيئة صحراوية جافة.",c:"#d99a06"}])+'</div></div>'+
@@ -3920,13 +3984,13 @@ window.GEO_U12={ids:Object.keys(DATA)};
       '<section class="band band-cream"><div class="in">'+H.kick("تمهيد · ص 104")+H.h2('موقع <span class="acc">استراتيجي</span>… وحدود مهمة')+
         H.lead('أكسب الموقع حدود الكويت البرية والبحرية <b>أهمية إقليمية ودولية</b>؛ فهي تشترك بحدود برية مع <b>السعودية والعراق</b>، وتطل حدودها البحرية على <b>الخليج العربي</b> بما يوفر <mark>منافذ بحرية حيوية للتجارة والملاحة</mark>.')+
       '</div></section>'+
-      tourHTML("g44-b",{imgs:[IMG.base],label:"حدود دولة الكويت",stops:[
+      tourHTML("g44-b",{imgs:[IMG.base],legend:"neighbors",label:"حدود دولة الكويت",stops:[
         {x:.5,y:.5,z:1,ov:["iq","sa","coast"],k:"أولًا · ص 104",t:"نحو 685 كم من الحدود",p:"يبلغ إجمالي طول حدود الكويت نحو <b>685 كم</b> تتوزع بين حدود برية وبحرية."},
         {x:.4,y:.5,z:1,ov:["iq","sa"],k:"1. الحدود البرية",t:"نحو 490 كم",p:"من المقومات الجغرافية والسيادية المهمة؛ تحدد نطاق الدولة وتفصلها عن الدول المجاورة.",pins:[P([.25,.3],"الحدود البرية","e","490 كم تقريبًا")]},
         {x:.35,y:.3,z:1.5,ov:["iq"],k:"مع العراق",t:"شمالًا وشمال غرب",p:"تمتد الحدود مع <b>جمهورية العراق</b> شمالًا وشمال غرب.",pins:[P([.4,.06],"جمهورية العراق","s")],arrows:[[.36,.4,.28,.2,"c-o"],[.45,.3,.45,.1,"c-o"]]},
         {x:.35,y:.72,z:1.5,ov:["sa"],k:"مع السعودية",t:"جنوبًا وجنوب غرب",p:"وتمتد مع <b>المملكة العربية السعودية</b> جنوبًا وجنوب غرب.",pins:[P([.35,.85],"المملكة العربية السعودية","n")],arrows:[[.3,.6,.22,.66,"c-y"],[.45,.8,.45,.92,"c-y"]]},
         {x:.68,y:.5,z:1.25,ov:["coast"],k:"2. الحدود البحرية",t:"سواحل نحو 500 كم",p:"يبلغ طول سواحل الكويت نحو <b>500 كم</b> بما في ذلك <b>سواحل الجزر</b>، وتوفر موارد طبيعية وممرات ملاحية وتدعم الأنشطة الاقتصادية والتجارية.",pins:[P([.74,.24],"سواحل بوبيان","e"),P([.75,.43],"فيلكا","e")]},
-        {x:.68,y:.55,z:1.15,ov:["sea12","coast"],k:"البحر الإقليمي",t:"12 ميلًا بحريًا",p:"يُحدَّد البحر الإقليمي لدولة الكويت بمسافة <b>اثني عشر ميلًا بحريًا</b> تقاس من خطوط الأساس للبر الرئيسي والجزر الكويتية.<br><span class=\"muted\">النطاق الأزرق تقريبي للتوضيح.</span>",pins:[P([.86,.62],"البحر الإقليمي","w","12 ميلًا بحريًا")]}
+        {x:.68,y:.55,z:1.15,ov:["sea12","coast"],legend:"territorial",k:"البحر الإقليمي",t:"12 ميلًا بحريًا",p:"يُحدَّد البحر الإقليمي لدولة الكويت بمسافة <b>اثني عشر ميلًا بحريًا</b> تقاس من خطوط الأساس للبر الرئيسي والجزر الكويتية.<br><span class=\"muted\">النطاق الأزرق تقريبي للتوضيح.</span>",pins:[P([.86,.62],"البحر الإقليمي","w","12 ميلًا بحريًا")]}
       ]})+
       framesHTML("g44-time",{bg:FG+"f107-097.jpg",len:6,label:"التحديات الحدودية",rail:["1922","1932","1961","1973","1990","1991","1993"],frames:[
         '<p class="yr">1922</p><h3>مؤتمر العقير</h3><p>جرى فيه تحديد حدود الكويت بوضوح.</p>',
@@ -4056,7 +4120,7 @@ window.GEO_U12={ids:Object.keys(DATA)};
       {cam:[58,-42,1],h:"الموقع النسبي",tx:"<b>المس النقاط النابضة</b>: العراق والسعودية والخليج العربي."},
       {cam:[62,-50,1],lift:{grid:120},h:"الموقع الفلكي",tx:"ترتفع شبكة <b>دوائر العرض وخطوط الطول</b> التي تحدد الموقع الفلكي."},
       {cam:[0,0,.95],lift:{grid:6},h:"من الأعلى",tx:"تعود الشبكة إلى الخريطة: الكويت بين دائرتي عرض <b class=\"ltr\">28.6</b> و<b class=\"ltr\">30.6</b> شمالًا كما في الكتاب."}]})},
-  "4-2":{before:"الساحل · ص 97 – 98",id:"g42-dio",cfg:{tex:A+"map_fig19.jpg",w:1663,h:1239,alt:"مجسّم شكل (19)",label:"مجسّم المظاهر التضاريسية",bg:"radial-gradient(ellipse at 40% 30%,#a16207 0,#4a2c0b 50%,#140b03 100%)",
+  "4-2":{before:"الساحل · ص 97 – 98",id:"g42-dio",cfg:{tex:A+"map_fig19.jpg",w:1663,h:1239,alt:"مجسّم شكل (19)",legend:"surface",label:"مجسّم المظاهر التضاريسية",bg:"radial-gradient(ellipse at 40% 30%,#a16207 0,#4a2c0b 50%,#140b03 100%)",
     layers:[{id:"rel",label:"ينحدر السطح من الغرب إلى الشرق",c:"#7ee081",src:A+"dio_relief.png",ty:4}],
     spots:[["ahm",643,461,"هضبة الأحمدي","أرض مرتفعة منبسطة نسبيًا جنوب الكويت، ارتفاعها <b>125 – 137 م</b> تقريبًا."],["zor",597,280,"جال الزور","حافة صخرية بمحاذاة الساحل الشمالي الغربي لجون الكويت."],["bat",240,263,"وادي الباطن","مجرى مائي قديم بمحاذاة الحدود الغربية."],["kh",597,193,"خبرة أم العيش","منخفض تتجمع فيه مياه الأمطار مؤقتًا."],["bub",736,198,"بوبيان","أكبر الجزر الكويتية (نحو 5% من مساحة الكويت)."],["fai",805,320,"فيلكا","جزيرة كانت مأهولة بالسكان."]].map(function(q){ return {id:q[0],x:q[1]/1024,y:q[2]/763,l:q[3],h:q[3],tx:q[4]}; }),
     steps:[{cam:[54,-30,1],cnt:"مميزات السطح · ص 95",h:"خريطة الكتاب مجسّمة",tx:"شكل (19) يتحول إلى قطعة أرض عائمة."},
@@ -4401,10 +4465,163 @@ function blobs(){
 }
 })();
 </script>
+<script>/* مفاتيح الخرائط: ألفاظ الكتاب ورموزه كما في المخططات المطبوعة */
+window.MAP_KEYS = {
+  winds:{
+    title:"مفتاح الخريطة",
+    cap:"اتجاهات الرياح السائدة التي تهب على دولة الكويت",
+    fig:"شكل (23)", page:101,
+    groups:[{items:[
+      {sym:"arrow", color:"#6f8c38", label:"الرياح الشمالية الغربية"},
+      {sym:"arrow", color:"#1f6fa8", label:"الرياح الشمالية الشرقية"},
+      {sym:"arrow", color:"#c45a28", label:"الرياح الجنوبية الشرقية"}
+    ]}]
+  },
+  surface:{
+    title:"مفتاح الخريطة",
+    cap:"المظاهر والأشكال التضاريسية في دولة الكويت",
+    fig:"شكل (19)", page:96,
+    groups:[
+      {h:"المظاهر التضاريسية", items:[
+        {sym:"dot", color:"#171717", label:"الهضاب"},
+        {sym:"dot", color:"#1c4ea0", label:"التلال"},
+        {sym:"dot", color:"#2a9a38", label:"السهول"},
+        {sym:"dot", color:"#e03a9a", label:"الوديان"}
+      ]},
+      {h:"الأشكال التضاريسية", items:[
+        {sym:"dot", color:"#7a2e9a", label:"الكثبان الرملية"},
+        {sym:"dot", color:"#c16920", label:"الخباري"},
+        {sym:"tri", color:"#7a2e9a", label:"الجزر"},
+        {sym:"sq", color:"#c62828", label:"الرؤوس"},
+        {sym:"sq-empty", color:"#333333", label:"الأخوار"},
+        {sym:"hatch", color:"#c62828", label:"الخلجان"}
+      ]}
+    ]
+  },
+  borders:{
+    title:"مفتاح الخريطة",
+    cap:"حدود دولة الكويت السياسية والمنافذ البرية",
+    fig:"شكل (12)", page:82,
+    groups:[{items:[
+      {sym:"line", color:"#e10600", label:"حدود دولة الكويت السياسية"},
+      {sym:"dot", color:"#1558b0", label:"المنافذ الحدودية لدولة الكويت"}
+    ]}]
+  },
+  archaeo:{
+    title:"مفتاح الخريطة",
+    cap:"المناطق الأثرية والتاريخية في دولة الكويت",
+    fig:"شكل (4)", page:38,
+    groups:[{items:[
+      {sym:"dot", color:"#b42318", label:"المناطق الأثرية والتاريخية في دولة الكويت"}
+    ]}]
+  },
+  utub:{
+    title:"مفتاح الخريطة",
+    cap:"خط سير رحلة العتوب واستقرارهم في القرين (دولة الكويت حاليًا)",
+    fig:"شكل (1)", page:42,
+    groups:[{items:[
+      {sym:"dash", color:"#c0392b", label:"خط سير هجرة العتوب"},
+      {sym:"dot", color:"#2a6fbf", label:"الهدار موطن العتوب في نجد"},
+      {sym:"dot", color:"#c0392b", label:"الكويت موطن الاستقرار النهائي"}
+    ]}]
+  },
+  asia:{
+    title:"مفتاح الخريطة",
+    cap:"موقع دولة الكويت بالنسبة لقارة آسيا وشبه الجزيرة العربية والدول المجاورة",
+    fig:"شكل (17)", page:93,
+    groups:[{items:[
+      {sym:"fill", color:"#9a1c1c", label:"دولة الكويت"},
+      {sym:"arrow", color:"#9a1c1c", label:"السهم يشير إلى دولة الكويت"},
+      {sym:"ring", color:"#c0392b", label:"تكبير موقع دولة الكويت والدول المجاورة"}
+    ]}]
+  },
+  astro:{
+    title:"مفتاح الخريطة",
+    cap:"الموقع الفلكي لدولة الكويت",
+    fig:"شكل (16)", page:93,
+    groups:[{items:[
+      {sym:"dash", color:"#c0392b", label:"حدود دولة الكويت"},
+      {sym:"line-h", color:"#4a5568", label:"دوائر العرض"},
+      {sym:"line-v", color:"#4a5568", label:"خطوط الطول"}
+    ]}]
+  },
+  islands:{
+    title:"مفتاح الخريطة",
+    cap:"الجزر الكويتية على خريطة صمّاء",
+    fig:"شكل (21)", page:97,
+    groups:[{items:[
+      {sym:"dash", color:"#c0392b", label:"حدود دولة الكويت"},
+      {sym:"dot-num", color:"#1d5a6e", label:"دائرة مرقّمة لموقع جزيرة"}
+    ]}]
+  },
+  neighbors:{
+    title:"مفتاح الخريطة",
+    cap:"حدود دولة الكويت والدول والمسطحات المحيطة",
+    fig:"", page:93,
+    groups:[{items:[
+      {sym:"dash", color:"#c0392b", label:"حدود دولة الكويت"},
+      {sym:"fill", color:"#f85818", label:"جمهورية العراق"},
+      {sym:"fill", color:"#f8c000", label:"المملكة العربية السعودية"},
+      {sym:"fill", color:"#00d0f8", label:"الخليج العربي"}
+    ]}]
+  },
+  territorial:{
+    title:"مفتاح الخريطة",
+    cap:"حدود دولة الكويت والبحر الإقليمي",
+    fig:"", page:105,
+    groups:[{items:[
+      {sym:"dash", color:"#c0392b", label:"حدود دولة الكويت"},
+      {sym:"fill", color:"#f85818", label:"جمهورية العراق"},
+      {sym:"fill", color:"#f8c000", label:"المملكة العربية السعودية"},
+      {sym:"fill", color:"#00d0f8", label:"الخليج العربي"},
+      {sym:"fill", color:"#0068f8", label:"البحر الإقليمي (12 ميلًا بحريًا)"}
+    ]}]
+  }
+};
+
+
+window.MAP_KIND_COLORS = {
+  "هضاب":"#171717","تلال":"#1c4ea0","سهول":"#2a9a38","وديان":"#e03a9a",
+  "كثبان رملية":"#7a2e9a","خباري":"#c16920","خلجان":"#c62828","رؤوس":"#c62828","أخوار":"#333333","جزر":"#7a2e9a"
+};
+window.MAP_KIND_SHAPES = {
+  "هضاب":"dot","تلال":"dot","سهول":"dot","وديان":"dot",
+  "كثبان رملية":"dot","خباري":"dot","جزر":"tri","رؤوس":"sq","أخوار":"sq-empty","خلجان":"hatch"
+};
+
+window.GEO_LEGEND = {
+  get:function(id){ return window.MAP_KEYS[id]; },
+  html:function(id){
+    var L=window.MAP_KEYS[id]; if(!L) return "";
+    function mark(it){
+      var c=it.color||"#333";
+      if(it.sym==="arrow") return '<i class="mk-arrow" style="--mc:'+c+'"></i>';
+      if(it.sym==="tri") return '<i class="mk-tri" style="--mc:'+c+'"></i>';
+      if(it.sym==="sq") return '<i class="mk-sq" style="--mc:'+c+'"></i>';
+      if(it.sym==="sq-empty") return '<i class="mk-sq empty" style="--mc:'+c+'"></i>';
+      if(it.sym==="hatch") return '<i class="mk-hatch" style="--mc:'+c+'"></i>';
+      if(it.sym==="line") return '<i class="mk-line" style="--mc:'+c+'"></i>';
+      if(it.sym==="dash") return '<i class="mk-dash" style="--mc:'+c+'"></i>';
+      if(it.sym==="line-h") return '<i class="mk-lineh" style="--mc:'+c+'"></i>';
+      if(it.sym==="line-v") return '<i class="mk-linev" style="--mc:'+c+'"></i>';
+      if(it.sym==="ring") return '<i class="mk-ring" style="--mc:'+c+'"></i>';
+      if(it.sym==="fill") return '<i class="mk-fill" style="--mc:'+c+'"></i>';
+      if(it.sym==="dot-num") return '<i class="mk-num" style="--mc:'+c+'">1</i>';
+      return '<i class="mk-dot" style="--mc:'+c+'"></i>';
+    }
+    var body=L.groups.map(function(g){
+      return '<div class="map-key-g">'+(g.h?'<div class="map-key-gh">'+g.h+'</div>':'')+
+        g.items.map(function(it){ return '<span>'+mark(it)+it.label+'</span>'; }).join("")+"</div>";
+    }).join("");
+    var src=(L.fig?L.fig+" · ":"")+(L.page?("الكتاب ص "+L.page):"");
+    return '<div class="map-key" data-key="'+id+'"><div class="map-key-h"><b>مفتاح الخريطة</b>'+(L.cap?'<span>'+L.cap+'</span>':'')+"</div>"+body+'<div class="map-key-src">'+src+"</div></div>";
+  }
+};
+</script>
 <script>/* مختبر الخرائط — بيانات الأنشطة. الإحداثيات نسب مئوية من عرض الخريطة وارتفاعها (x من اليسار).
    كل الخرائط مأخوذة من الكتاب المقرر (أُزيلت أسماؤها في نسخة النشاط وتظهر كاملة عند الإنجاز). */
 window.MAP_LAB = [
-{id:"asia", unit:4, lesson:"4-1", page:93, fig:"شكل (17)", title:"أين تقع دولة الكويت؟", sub:"الموقع النسبي في قارة آسيا",
+{id:"asia", legendId:"asia", unit:4, lesson:"4-1", page:93, fig:"شكل (17)", title:"أين تقع دولة الكويت؟", sub:"الموقع النسبي في قارة آسيا",
  img:"assets/img/maps/asia_clean.jpg", done:"assets/img/maps/asia.jpg", ratio:1184/888,
  goal:"تحديد موقع دولة الكويت بالنسبة لقارة آسيا وشبه الجزيرة العربية والدول المجاورة.",
  steps:["تأمّل الدائرة المكبّرة حول الكويت على الخريطة.","اسحب كل اسم إلى مكانه الصحيح، أو انقر الاسم ثم انقر المكان.","قارن خريطتك بخريطة الكتاب شكل (17).","أجب عن سؤال الاستنتاج."],
@@ -4414,7 +4631,7 @@ window.MAP_LAB = [
  conclusion:{q:"اعتمادًا على الخريطة، تقع دولة الكويت في:", o:["الركن الشمالي الشرقي من شبه الجزيرة العربية","الركن الجنوبي الغربي من شبه الجزيرة العربية","وسط شبه الجزيرة العربية","الساحل الشرقي للبحر الأحمر"],
    why:"تقع الكويت في الركن الشمالي الشرقي من شبه الجزيرة العربية، وفي الجزء الجنوبي الغربي من قارة آسيا، ويحدها الخليج العربي شرقًا."}},
 
-{id:"astro", unit:4, lesson:"4-1", page:93, fig:"شكل (16)", title:"الموقع الفلكي", sub:"دوائر العرض وخطوط الطول",
+{id:"astro", legendId:"astro", unit:4, lesson:"4-1", page:93, fig:"شكل (16)", title:"الموقع الفلكي", sub:"دوائر العرض وخطوط الطول",
  img:"assets/img/maps/astro_clean.jpg", done:"assets/img/maps/astro_clean.jpg", ratio:1103/805,
  goal:"تحديد دائرتي العرض وخطي الطول اللذين تقع بينهما دولة الكويت كما وردت في الكتاب.",
  steps:["لاحظ أن دوائر العرض أفقية وتحدّد الشمال والجنوب، وخطوط الطول رأسية وتحدّد الشرق والغرب.","ضع كل قيمة على الحد المناسب لها من حدود الكويت.","انتبه: القيمة الأكبر لدائرة العرض تكون في الشمال، والأكبر لخط الطول تكون في الشرق.","أجب عن سؤال الاستنتاج."],
@@ -4424,7 +4641,7 @@ window.MAP_LAB = [
  conclusion:{q:"وقوع دولة الكويت بين دائرتي العرض 28.6° و30.6° شمالًا جعلها ضمن نطاق:", o:["المناخ الصحراوي الجاف","المناخ الاستوائي المطير","المناخ القطبي البارد","مناخ البحر المتوسط"],
    why:"لذلك تتميز بارتفاع درجات الحرارة صيفًا وقلة الأمطار خلال فصل الشتاء. أما خطوط الطول فيتحدد من خلالها التوقيت الرسمي لدولة الكويت."}},
 
-{id:"borders", unit:3, lesson:"3-4", page:82, fig:"خريطة الحدود والمنافذ", title:"الحدود والمنافذ البرية", sub:"الجيران والمنافذ الحدودية",
+{id:"borders", legendId:"borders", unit:3, lesson:"3-4", page:82, fig:"خريطة الحدود والمنافذ", title:"الحدود والمنافذ البرية", sub:"الجيران والمنافذ الحدودية",
  img:"assets/img/maps/borders_clean.jpg", done:"assets/img/maps/borders.jpg", ratio:1400/1279,
  goal:"التعرّف إلى الدول المجاورة لدولة الكويت ومنافذها الحدودية البرية الثلاثة.",
  steps:["تتبّع الخط الأحمر: إنه حدود دولة الكويت السياسية.","ضع اسم كل دولة مجاورة والمسطح المائي في مكانه.","ضع اسم كل منفذ حدودي بجانب نقطته الزرقاء.","أجب عن سؤال الاستنتاج."],
@@ -4434,7 +4651,7 @@ window.MAP_LAB = [
  conclusion:{q:"يبلغ طول حدود دولة الكويت البرية والبحرية نحو:", o:["685 كم","490 كم","500 كم","17,818 كم"],
    why:"منفذ العبدلي مع جمهورية العراق، ومنفذا السالمي والنويصيب مع المملكة العربية السعودية."}},
 
-{id:"islands", unit:4, lesson:"4-2", page:97, fig:"شكل (21)", title:"الجزر الكويتية التسع", sub:"أشكال السطح الساحلية",
+{id:"islands", legendId:"islands", unit:4, lesson:"4-2", page:97, fig:"شكل (21)", title:"الجزر الكويتية التسع", sub:"أشكال السطح الساحلية",
  img:"assets/img/maps/blank.jpg", done:"assets/img/maps/surface.jpg", ratio:1400/1042,
  goal:"تحديد مواقع الجزر الكويتية التسع على خريطة صمّاء.",
  steps:["لاحظ الدوائر المرقّمة على الجزر في الخريطة الصمّاء.","اسحب اسم كل جزيرة إلى دائرتها.","ابدأ بالجزر الكبيرة: بوبيان ووربة وفيلكا، ثم الصغيرة.","أجب عن سؤال الاستنتاج."],
@@ -4444,7 +4661,7 @@ window.MAP_LAB = [
  conclusion:{q:"أكبر الجزر الكويتية مساحة (نحو 5% من مساحة الدولة):", o:["بوبيان","فيلكا","وربة","قاروه"],
    why:"وأصغرها جزيرة قاروه. وتسهم الجزر في تعزيز الأمن البحري والمحافظة على التنوع البيئي."}},
 
-{id:"surface", unit:4, lesson:"4-2", page:97, fig:"شكل (21)", title:"مظاهر السطح", sub:"هضاب وتلال وسهول ووديان وخباري",
+{id:"surface", legendId:"surface", unit:4, lesson:"4-2", page:97, fig:"شكل (21)", title:"مظاهر السطح", sub:"هضاب وتلال وسهول ووديان وخباري",
  img:"assets/img/maps/blank.jpg", done:"assets/img/maps/surface.jpg", ratio:1400/1042,
  goal:"تحديد أبرز مظاهر السطح والأشكال الساحلية في دولة الكويت على الخريطة.",
  steps:["لاحظ ألوان النقاط: لكل نوع من مظاهر السطح لون في مفتاح الخريطة.","اقرأ السؤال في الشريط العلوي.","انقر على النقطة الصحيحة على الخريطة.","أجب عن سؤال الاستنتاج."],
@@ -4453,7 +4670,7 @@ window.MAP_LAB = [
  conclusion:{q:"ينحدر سطح دولة الكويت تدريجيًا من:", o:["الغرب إلى الشرق","الشرق إلى الغرب","الشمال إلى الجنوب","الجنوب إلى الشمال"],
    why:"يتميز السطح بالانبساط والاستواء مع تلال قليلة الارتفاع، وينحدر تدريجيًا باتجاه الخليج العربي."}},
 
-{id:"winds", unit:4, lesson:"4-3", page:101, fig:"شكل (23)", title:"الرياح السائدة", sub:"اتجاهات الرياح وخصائصها",
+{id:"winds", legendId:"winds", unit:4, lesson:"4-3", page:101, fig:"شكل (23)", title:"الرياح السائدة", sub:"اتجاهات الرياح وخصائصها",
  img:"assets/img/maps/winds.jpg", done:"assets/img/maps/winds.jpg", ratio:1051/945,
  goal:"تحديد اتجاهات الرياح السائدة التي تهب على دولة الكويت وربط كل نوع بخصائصه.",
  steps:["لاحظ اتجاه كل مجموعة من الأسهم: من أين تأتي الرياح؟","اسحب اسم كل رياح إلى البطاقة القريبة من أسهمها.","أجب عن سؤال خصائص رياح السموم.","أجب عن سؤال الاستنتاج."],
@@ -4464,7 +4681,7 @@ window.MAP_LAB = [
  conclusion:{q:"رياح جنوبية شرقية رطبة ودافئة، ترتفع معها نسبة الرطوبة وتتكاثر السحب وتتساقط الأمطار شتاءً:", o:["رياح الكوس","رياح السموم","السرايات","الرياح الشمالية الغربية"],
    why:"الرياح الشمالية الغربية هي الرياح السائدة في الكويت، أما السرايات فعواصف رعدية مفاجئة من أواخر الربيع حتى أوائل الصيف."}},
 
-{id:"history", unit:2, lesson:"2-1", page:38, fig:"شكل (4)", title:"خريطة زمنية: الجذور الحضارية", sub:"من حضارة العُبيد إلى العصر الإسلامي",
+{id:"history", legendId:"archaeo", unit:2, lesson:"2-1", page:38, fig:"شكل (4)", title:"خريطة زمنية: الجذور الحضارية", sub:"من حضارة العُبيد إلى العصر الإسلامي",
  img:"assets/img/maps/archaeo_clean.jpg", done:"assets/img/maps/archaeo.jpg", ratio:1213/973,
  goal:"ربط كل حقبة تاريخية بموقعها على أرض الكويت لإدراك عراقة الجذور الحضارية.",
  steps:["تابع شريط الزمن أسفل الخريطة من الأقدم إلى الأحدث.","اقرأ وصف الحقبة، ثم انقر على موقعها من النقاط الحمراء.","بعد كل إجابة صحيحة يظهر اسم الموقع ومعلومة من الكتاب.","أجب عن سؤال الاستنتاج."],
@@ -4479,7 +4696,7 @@ window.MAP_LAB = [
  conclusion:{q:"تدل الشواهد الأثرية في الصبية وجزيرة فيلكا على أن أرض الكويت كانت:", o:["حلقة وصل حضارية بين الشعوب منذ القدم","أرضًا خالية من السكان في العصور القديمة","مركزًا للحضارة الرومانية فقط","بعيدة عن طرق التجارة والقوافل"],
    why:"موقع أرض الكويت الاستراتيجي جعلها منطقة تواصل بين الحضارات المختلفة عبر العصور."}},
 
-{id:"utub", unit:2, lesson:"2-2", page:42, fig:"شكل (7)", title:"رحلة العتوب", sub:"من الهدار إلى القرين",
+{id:"utub", legendId:"utub", unit:2, lesson:"2-2", page:42, fig:"شكل (7)", title:"رحلة العتوب", sub:"من الهدار إلى القرين",
  img:"assets/img/maps/utub_clean.jpg", done:"assets/img/maps/utub.jpg", ratio:1219/882,
  goal:"تتبّع خط سير رحلة العتوب حتى استقرارهم في القرين (دولة الكويت حاليًا).",
  steps:["اقرأ وصف كل محطة في الشريط العلوي.","انقر على المحطة الصحيحة؛ فيُرسم جزء الرحلة على الخريطة.","تابع حتى تصل إلى موطن الاستقرار النهائي.","أجب عن سؤال الاستنتاج."],
@@ -4492,7 +4709,6 @@ window.MAP_LAB = [
  conclusion:{q:"من أسباب هجرة العتوب من الهدار في نجد:", o:["الجفاف والقحط وما صاحبهما من نزاعات داخلية","البحث عن الذهب والمعادن","كثرة الأمطار والسيول","الحروب مع الدولة الساسانية"],
    why:"العتوب حلف أسري ضم عددًا من الأسر العربية، من أبرزها آل صباح وآل خليفة وآل الجلاهمة."}}
 ];
-window.MAP_KIND_COLORS = {"هضاب":"#3b2a20","تلال":"#2f5fb3","سهول":"#2a9d58","وديان":"#d6337a","كثبان رملية":"#9a3fb5","خباري":"#c9702b","خلجان":"#0f8a8a","رؤوس":"#c0392b","أخوار":"#5b6b73"};
 </script>
 <script>/* مختبر الخرائط: قاعة الأنشطة + محرك النشاط (إفلات / نقر على الموقع / مسار / خط زمني / سؤال) */
 (function(){
@@ -4566,7 +4782,8 @@ function activity(v, A){
   score(); setStep(0);
 
   function runStage(){
-    layer.innerHTML=''; tray.innerHTML=''; $('mlTL').innerHTML=''; $('mlLegend').innerHTML='';
+    layer.innerHTML=''; tray.innerHTML=''; $('mlTL').innerHTML='';
+    $('mlLegend').innerHTML=(window.GEO_LEGEND&&A.legendId)?window.GEO_LEGEND.html(A.legendId):'';
     var S = A.stages[st.stage];
     if(!S) return conclusion();
     prompt(st.stage+1, S.text);
@@ -4602,12 +4819,12 @@ function activity(v, A){
     if(S.items) qs = S.items.slice();
     else qs = K.shuffle(pts).slice(0, S.ask||6).map(function(p){ return {q:'انقر على موقع: <span class="hl">'+p.a+'</span>'+(p.k?' <small>('+p.k+')</small>':''), a:p.a, info:p.info}; });
     st.total += qs.length;
+    var shapes=window.MAP_KIND_SHAPES||{};
     layer.innerHTML = pts.map(function(p,i){
-      var c = S.legend ? (cols[p.k]||'#c0392b') : '';
-      return '<button class="ml-pt'+(S.path?' route':'')+'" data-i="'+i+'" style="left:'+p.x+'%;top:'+p.y+'%;'+(c?'--pc:'+c:'')+'"><span class="ml-pl">'+p.a+'</span></button>';
+      var c = p.k ? (cols[p.k]||'#c0392b') : '';
+      var sh = p.k && shapes[p.k] ? ' shp-'+shapes[p.k] : '';
+      return '<button class="ml-pt'+(S.path?' route':'')+sh+'" data-i="'+i+'" style="left:'+p.x+'%;top:'+p.y+'%;'+(c?'--pc:'+c:'')+'"><span class="ml-pl">'+p.a+'</span></button>';
     }).join('');
-    if(S.legend){ var ks=[]; pts.forEach(function(p){ if(ks.indexOf(p.k)<0) ks.push(p.k); });
-      $('mlLegend').innerHTML = '<div class="ml-legend"><b>مفتاح الخريطة</b>'+ks.map(function(k){ return '<span><i style="background:'+cols[k]+'"></i>'+k+'</span>'; }).join('')+'</div>'; }
     if(S.timeline) $('mlTL').innerHTML = '<div class="ml-tl">'+qs.map(function(q,i){ return '<div class="ml-era" data-i="'+i+'"><i></i><span>'+q.era+'</span></div>'; }).join('')+'</div>';
     var k = 0, prev = null;
     function ask(){
@@ -5206,7 +5423,7 @@ K.home = function(view){
     return '<div class="hm-stat rv"><b class="num" data-count="'+s[0]+'">0</b><span>'+s[1]+'</span></div>'; }).join('')+'</section>';
 
   /* قسم لاصق: الكويت في أرقام — الخريطة تقترب من كل معلومة أثناء التمرير */
-  html += '<section class="hm-sticky" id="hmSt" style="--n:'+FACTS.length+'"><div class="hm-pin"><div class="hm-map"><img id="hmMap" alt="خريطة مظاهر السطح في دولة الكويت من الكتاب" src="'+K.a('assets/img/maps/surface.jpg')+'"><span class="hm-ring" id="hmRing"></span></div>'+
+  html += '<section class="hm-sticky" id="hmSt" style="--n:'+FACTS.length+'"><div class="hm-pin"><div class="hm-map"><img id="hmMap" alt="خريطة مظاهر السطح في دولة الكويت من الكتاب" src="'+K.a('assets/img/maps/surface.jpg')+'"><span class="hm-ring" id="hmRing"></span>'+(window.GEO_LEGEND?window.GEO_LEGEND.html('surface'):'')+'</div>'+
     '<div class="hm-facts"><div class="hm-fk">الكويت في <span class="acc">أرقام</span></div>'+FACTS.map(function(f,i){
       return '<div class="hm-fact'+(i===0?' on':'')+'" data-i="'+i+'"><div class="hm-fn"><b class="num">'+f.n+'</b><small>'+f.u+'</small></div><h3>'+f.t+'</h3><p>'+f.d+'</p></div>'; }).join('')+
     '<div class="hm-dots">'+FACTS.map(function(f,i){ return '<i data-i="'+i+'"'+(i===0?' class="on"':'')+'></i>'; }).join('')+'</div></div></div></section>';

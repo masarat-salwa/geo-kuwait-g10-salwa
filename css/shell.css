@@ -603,3 +603,15 @@ body.home .sitefoot{display:none}
   .gm-mc .b.hi .t{font-size:.72rem;max-height:2.6em}
   .gm-chip.hi .gm-ph{width:3.6rem;height:2.7rem}
 }
+
+.ml-pt.shp-sq{border-radius:2px}
+.ml-pt.shp-sq-empty{border-radius:2px;background:#fff!important;border:3px solid var(--pc,#333)}
+.ml-pt.shp-tri{border-radius:0;width:0;height:0;background:transparent!important;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:18px solid var(--pc,#7a2e9a);box-shadow:none}
+.ml-pt.shp-hatch{border-radius:2px;background:repeating-linear-gradient(-45deg,var(--pc),var(--pc) 2px,#fff 2px,#fff 5px)!important}
+.ml-side .map-key{font-size:.95em;margin-top:.6rem}
+/* المفتاح فوق الخريطة لأن .hm-map قص overflow */
+.hm-map .map-key{position:absolute;left:.55rem;right:.55rem;bottom:.55rem;z-index:3;margin:0;padding:.45rem .7rem .5rem;max-height:46%;overflow:auto;box-shadow:0 .4rem 1.2rem rgba(40,20,8,.28);background:rgba(255,250,242,.96)}
+.hm-map .map-key-h b{font-size:1.05rem}
+.hm-map .map-key-g span{font-size:.95rem}
+.hm-map .map-key-src{margin-top:.3rem;font-size:.8rem}
+

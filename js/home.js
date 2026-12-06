@@ -27,7 +27,7 @@ K.home = function(view){
     return '<div class="hm-stat rv"><b class="num" data-count="'+s[0]+'">0</b><span>'+s[1]+'</span></div>'; }).join('')+'</section>';
 
   /* قسم لاصق: الكويت في أرقام — الخريطة تقترب من كل معلومة أثناء التمرير */
-  html += '<section class="hm-sticky" id="hmSt" style="--n:'+FACTS.length+'"><div class="hm-pin"><div class="hm-map"><img id="hmMap" alt="خريطة مظاهر السطح في دولة الكويت من الكتاب" src="'+K.a('assets/img/maps/surface.jpg')+'"><span class="hm-ring" id="hmRing"></span></div>'+
+  html += '<section class="hm-sticky" id="hmSt" style="--n:'+FACTS.length+'"><div class="hm-pin"><div class="hm-map"><img id="hmMap" alt="خريطة مظاهر السطح في دولة الكويت من الكتاب" src="'+K.a('assets/img/maps/surface.jpg')+'"><span class="hm-ring" id="hmRing"></span>'+(window.GEO_LEGEND?window.GEO_LEGEND.html('surface'):'')+'</div>'+
     '<div class="hm-facts"><div class="hm-fk">الكويت في <span class="acc">أرقام</span></div>'+FACTS.map(function(f,i){
       return '<div class="hm-fact'+(i===0?' on':'')+'" data-i="'+i+'"><div class="hm-fn"><b class="num">'+f.n+'</b><small>'+f.u+'</small></div><h3>'+f.t+'</h3><p>'+f.d+'</p></div>'; }).join('')+
     '<div class="hm-dots">'+FACTS.map(function(f,i){ return '<i data-i="'+i+'"'+(i===0?' class="on"':'')+'></i>'; }).join('')+'</div></div></div></section>';

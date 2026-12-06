@@ -70,7 +70,8 @@ function activity(v, A){
   score(); setStep(0);
 
   function runStage(){
-    layer.innerHTML=''; tray.innerHTML=''; $('mlTL').innerHTML=''; $('mlLegend').innerHTML='';
+    layer.innerHTML=''; tray.innerHTML=''; $('mlTL').innerHTML='';
+    $('mlLegend').innerHTML=(window.GEO_LEGEND&&A.legendId)?window.GEO_LEGEND.html(A.legendId):'';
     var S = A.stages[st.stage];
     if(!S) return conclusion();
     prompt(st.stage+1, S.text);
@@ -106,12 +107,12 @@ function activity(v, A){
     if(S.items) qs = S.items.slice();
     else qs = K.shuffle(pts).slice(0, S.ask||6).map(function(p){ return {q:'انقر على موقع: <span class="hl">'+p.a+'</span>'+(p.k?' <small>('+p.k+')</small>':''), a:p.a, info:p.info}; });
     st.total += qs.length;
+    var shapes=window.MAP_KIND_SHAPES||{};
     layer.innerHTML = pts.map(function(p,i){
-      var c = S.legend ? (cols[p.k]||'#c0392b') : '';
-      return '<button class="ml-pt'+(S.path?' route':'')+'" data-i="'+i+'" style="left:'+p.x+'%;top:'+p.y+'%;'+(c?'--pc:'+c:'')+'"><span class="ml-pl">'+p.a+'</span></button>';
+      var c = p.k ? (cols[p.k]||'#c0392b') : '';
+      var sh = p.k && shapes[p.k] ? ' shp-'+shapes[p.k] : '';
+      return '<button class="ml-pt'+(S.path?' route':'')+sh+'" data-i="'+i+'" style="left:'+p.x+'%;top:'+p.y+'%;'+(c?'--pc:'+c:'')+'"><span class="ml-pl">'+p.a+'</span></button>';
     }).join('');
-    if(S.legend){ var ks=[]; pts.forEach(function(p){ if(ks.indexOf(p.k)<0) ks.push(p.k); });
-      $('mlLegend').innerHTML = '<div class="ml-legend"><b>مفتاح الخريطة</b>'+ks.map(function(k){ return '<span><i style="background:'+cols[k]+'"></i>'+k+'</span>'; }).join('')+'</div>'; }
     if(S.timeline) $('mlTL').innerHTML = '<div class="ml-tl">'+qs.map(function(q,i){ return '<div class="ml-era" data-i="'+i+'"><i></i><span>'+q.era+'</span></div>'; }).join('')+'</div>';
     var k = 0, prev = null;
     function ask(){
