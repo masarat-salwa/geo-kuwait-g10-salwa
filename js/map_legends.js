@@ -51,7 +51,7 @@ window.MAP_KEYS = {
   utub:{
     title:"مفتاح الخريطة",
     cap:"خط سير رحلة العتوب واستقرارهم في القرين (دولة الكويت حاليًا)",
-    fig:"شكل (1)", page:42,
+    fig:"شكل (7)", page:42,
     groups:[{items:[
       {sym:"dash", color:"#c0392b", label:"خط سير هجرة العتوب"},
       {sym:"dot", color:"#2a6fbf", label:"الهدار موطن العتوب في نجد"},
@@ -80,34 +80,11 @@ window.MAP_KEYS = {
   },
   islands:{
     title:"مفتاح الخريطة",
-    cap:"الجزر الكويتية على خريطة صمّاء",
-    fig:"شكل (21)", page:97,
+    cap:"الجزر الكويتية على خريطة المظاهر والأشكال التضاريسية",
+    fig:"شكل (19)", page:96,
     groups:[{items:[
-      {sym:"dash", color:"#c0392b", label:"حدود دولة الكويت"},
-      {sym:"dot-num", color:"#1d5a6e", label:"دائرة مرقّمة لموقع جزيرة"}
-    ]}]
-  },
-  neighbors:{
-    title:"مفتاح الخريطة",
-    cap:"حدود دولة الكويت والدول والمسطحات المحيطة",
-    fig:"", page:93,
-    groups:[{items:[
-      {sym:"dash", color:"#c0392b", label:"حدود دولة الكويت"},
-      {sym:"fill", color:"#f85818", label:"جمهورية العراق"},
-      {sym:"fill", color:"#f8c000", label:"المملكة العربية السعودية"},
-      {sym:"fill", color:"#00d0f8", label:"الخليج العربي"}
-    ]}]
-  },
-  territorial:{
-    title:"مفتاح الخريطة",
-    cap:"حدود دولة الكويت والبحر الإقليمي",
-    fig:"", page:105,
-    groups:[{items:[
-      {sym:"dash", color:"#c0392b", label:"حدود دولة الكويت"},
-      {sym:"fill", color:"#f85818", label:"جمهورية العراق"},
-      {sym:"fill", color:"#f8c000", label:"المملكة العربية السعودية"},
-      {sym:"fill", color:"#00d0f8", label:"الخليج العربي"},
-      {sym:"fill", color:"#0068f8", label:"البحر الإقليمي (12 ميلًا بحريًا)"}
+      {sym:"tri", color:"#7a2e9a", label:"الجزر"},
+      {sym:"dot-num", color:"#1d5a6e", label:"موقع جزيرة"}
     ]}]
   }
 };

@@ -882,8 +882,8 @@ window.BANK_UNITS = {
       {
         "t": "map",
         "h": "تاسعاً: لاحظ خريطة دولة الكويت الصماء ثم حدد عليها المواقع المطلوبة بوضع الرمز المناسب بمكانه الصحيح:",
-        "img": "assets/img/maps/blank.jpg",
-        "alt": "خريطة صماء لدولة الكويت",
+        "img": "assets/img/maps/archaeo_clean.jpg",
+        "alt": "شكل (4) المناطق الأثرية والتاريخية في دولة الكويت",
         "model": "assets/img/bank/map-u2-ans.png",
         "legend": "● منطقة الصبية &nbsp; ▲ الحضارة الهلنستية &nbsp; ■ وارة &nbsp; × منطقة الشقايا &nbsp; + مسطح الخليج العربي",
         "items": [

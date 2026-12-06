@@ -426,3 +426,9 @@
 .g34 .qa-p .as-tbl{width:100%;border-collapse:collapse;font-size:.95em;margin:.4rem 0}
 .g34 .qa-p .as-tbl th,.g34 .qa-p .as-tbl td{border:1.5px solid #cfe6d8;padding:4px 10px;vertical-align:top}
 .g34 .qa-p .as-tbl th{background:#e3f5ea}
+
+/* مجسّم بلا خريطة: بطاقات وأرقام من نص الكتاب فقط */
+.g34-dio.g34-dio-nomap .g34d-top,
+.g34-dio.g34-dio-nomap .g34d-slab,
+.g34-dio.g34-dio-nomap .g34d-shadow{display:none}
+.g34-dio.g34-dio-nomap .g34d-world{transform:none!important;box-shadow:none}

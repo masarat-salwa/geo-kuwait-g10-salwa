@@ -627,3 +627,7 @@ body.home .sitefoot{display:none}
 .as-arrow + .as-arrow{margin-top:.7rem}
 .as-map-model{margin-top:.5rem}
 .as-q u{text-decoration:underline;text-underline-offset:3px;font-weight:800;color:var(--deep)}
+
+.dx-facts{margin-top:.8rem;padding-top:.7rem;border-top:1px solid rgba(255,255,255,.15);font-size:.86rem;color:#d7ece9;line-height:1.7}
+.dx-facts small{display:block;color:var(--acc2);margin-bottom:.3rem}
+.dx-facts p{margin:.35rem 0;color:#cfe5e2;font-weight:500}

@@ -18,8 +18,11 @@ function hall(v){
   var html = K.banner({img:'assets/img/maps_hall.jpg', kicker:'خرائط الكتاب نفسها • اسحب • ضع • تتبّع • استنتج', t1:'مختبر', acc:'الخرائط',
     sub:'أنشطة تفاعلية على خرائط كتاب «دولة الكويت المسيرة والكيان»: لكل نشاط هدف وخطوات وتغذية راجعة وسؤال استنتاج.',
     stats:[[L.length,'نشاطًا'],[nz,'موقعًا على الخرائط'],[done,'أنجزتها']]});
-  html += '<section class="dx rv"><div id="dxDio"></div><div class="dx-t"><small>مجسّم تفاعلي ثلاثي الأبعاد</small><h2>الكويت <span class="acc">طبقة فوق طبقة</span></h2>'+
-    '<p>شغّل الطبقات لترتفع فوق خريطة الكتاب، ثم انقر النقاط النابضة لتظهر بطاقة المعلومة.</p><ul><li>المحافظات الست</li><li>مظاهر السطح</li><li>المناخ والرياح السائدة</li><li>السكان وتوزيعهم</li></ul></div></section>';
+  html += '<section class="dx rv"><div id="dxDio"></div><div class="dx-t"><small>مجسّم شكل (19) من الكتاب · ص 96</small><h2>الكويت <span class="acc">من خريطة الكتاب</span></h2>'+
+    '<p>هذه خريطة شكل (19): المظاهر والأشكال التضاريسية. انقر النقاط النابضة لتظهر بطاقة المعلومة من الكتاب.</p><ul><li>مظاهر السطح والجزر (شكل 19 ص 96)</li></ul>'+
+    '<div class="dx-facts"><small>من الكتاب · ص 85 و 109 · نص وليس خريطة</small>'+
+    '<p>يتركز أغلب سكان دولة الكويت في <b>مدينة الكويت والمناطق القريبة منها</b>، وفي <b>المناطق الساحلية</b>. وتقل الكثافة السكانية في <b>المناطق الصحراوية البعيدة</b> بسبب قلة الخدمات وصعوبة الظروف البيئية.</p>'+
+    '<p>عدد السكان في 31/12/2025م نحو <b class="num">5,237,375</b> نسمة: كويتيون <b class="num">1,562,943</b> وغير كويتيين <b class="num">3,674,432</b>.</p></div></div></section>';
   html += '<div class="ml-hall">';
   [2,3,4,1].forEach(function(u){
     var acts = L.filter(function(a){ return a.unit===u; }); if(!acts.length) return;
@@ -35,7 +38,7 @@ function hall(v){
   });
   v.innerHTML = html + '</div>';
   K.countUp(v); K.reveal(v);
-  if(K.diorama) K.diorama(document.getElementById('dxDio'), {img:'assets/img/maps/blank.jpg', ratio:1400/1042, layers:['gov','surface','climate','pop'], on:['surface']});
+  if(K.diorama) K.diorama(document.getElementById('dxDio'), {img:'assets/img/maps/surface.jpg', ratio:1400/1043, layers:['surface'], on:['surface']});
 }
 
 function activity(v, A){
