@@ -40,7 +40,7 @@ K.home = function(view){
   var halls = [['#maps','assets/img/maps_hall.jpg','مختبر الخرائط','8 أنشطة على خرائط الكتاب'],['#games','assets/img/games_hall.jpg','قاعة الألعاب','16 لعبة، 4 لكل وحدة'],['#book/12','assets/img/halls/book.jpg','عارض الكتاب','كل الصفحات مع التكبير والقفز للدروس'],['#assess','assets/img/halls/assess.jpg','تقويم الوحدات','بعناوين أسئلة الكتاب'],['#sheets','assets/img/halls/sheets.jpg','أوراق العمل','للحل على الشاشة أو الطباعة'],['#terms','assets/img/halls/terms.jpg','المصطلحات','تعريفات الكتاب مع البحث']];
   html += '<section class="hm-halls"><div class="hm-sec-h rv"><small>كل ما تحتاجه</small><h2>أقسام <span class="acc">الموقع</span></h2></div><div class="hm-hgrid">'+halls.map(function(x){
     return '<a class="hm-hall rv" href="'+x[0]+'"><img loading="lazy" alt="" src="'+K.a(x[1])+'"><div class="hm-glass"><h3>'+x[2]+'</h3><p>'+x[3]+'</p></div></a>'; }).join('')+'</div></section>';
-  html += '<footer class="hm-foot"><img src="'+K.a('assets/img/logo.png')+'" alt=""><span>ثانوية سلوى - نظام المسارات</span><span>إعداد: أ. بروج م. شعيب</span><span>مديرة المدرسة: أ. شريفة الصقر</span><span class="credit-supervision" hidden></span></footer>';
+  html += '<footer class="hm-foot"><img src="'+K.a('assets/img/logo.png')+'" alt=""><span>ثانوية سلوى - نظام المسارات</span><span>إعداد: أ. بروج م. شعيب · مديرة المدرسة: أ. شريفة الصقر</span><span class="credit-supervision" hidden></span></footer>';
   view.innerHTML = html;
   K.countUp(view); K.reveal(view);
   sticky();
