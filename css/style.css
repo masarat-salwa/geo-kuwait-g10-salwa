@@ -110,6 +110,25 @@ body.home #view{padding:0}
 .term b{font-size:1.3rem;color:var(--uc);display:block;margin-bottom:.3rem}
 .term p{font-size:1.15rem;line-height:1.65}
 .search{font:inherit;font-size:1.1rem;padding:.55rem 1rem;border-radius:2rem;border:2px solid var(--line);min-width:16rem}
+/* comparisons */
+.cmp-card{border-right:.4rem solid var(--uc)}
+.cmp-card > b{font-size:1.3rem;color:var(--uc);display:block;margin-bottom:.35rem}
+.cmp-card .cmp-intro{font-size:1.08rem;color:#5a3a28;margin:0 0 .8rem;line-height:1.65}
+.cmp-cols{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.cmp-col{background:#fffaf4;border:1px solid var(--line);border-radius:.8rem;padding:.75rem .9rem}
+.cmp-col h3{font-size:1.2rem;color:var(--uc);margin:0 0 .4rem}
+.cmp-col p{font-size:1.08rem;line-height:1.65;margin:0 0 .4rem}
+.cmp-col ul{margin:.2rem 0 0;padding:0;list-style:none;font-size:1.05rem;line-height:1.7}
+.cmp-col li{position:relative;padding-right:1.15rem}
+.cmp-col li::before{content:"•";position:absolute;right:0;top:0;color:var(--uc)}
+.cmp-table{width:100%;border-collapse:collapse;font-size:1.08rem}
+.cmp-table th,.cmp-table td{border:1px solid var(--line);padding:.55rem .7rem;text-align:right;vertical-align:top;line-height:1.65}
+.cmp-table th{background:#f3e6d6;color:var(--brown)}
+.cmp-table td:first-child{font-weight:800;color:var(--uc);width:30%;white-space:nowrap}
+@media (max-width:700px){
+  .cmp-cols{grid-template-columns:1fr}
+  .cmp-table td:first-child{white-space:normal;width:auto}
+}
 /* quiz */
 .quiz{max-width:56rem;margin:0 auto}
 .q-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;font-size:1.05rem}

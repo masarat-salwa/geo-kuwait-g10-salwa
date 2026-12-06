@@ -17,12 +17,12 @@ function toast(t){var e=document.getElementById('toast');e.textContent=t;e.class
 function asset(p){return (window.ASSETS&&window.ASSETS[p])||p}
 function pageSrc(p){return asset('assets/book/p'+('00'+p).slice(-3)+'.jpg')}
 function pad(n){return String(n)}
-var ALL_TERMS=[];L.forEach(function(l){(l.terms||[]).forEach(function(t){ALL_TERMS.push({t:t.t,d:t.d,lid:l.id,unit:l.unit})})});
+var ALL_TERMS=[];L.forEach(function(l){(l.terms||[]).forEach(function(t){ALL_TERMS.push({t:t.t,d:t.d,lid:l.id,unit:l.unit,p:t.p})})});
 
 /* ---------------- router ---------------- */
 var K=window.GEO_SHELL||{};
 function shell(fn){return function(){var a=[].slice.call(arguments);a.unshift($v);return K[fn].apply(null,a)}}
-var routes={home:shell('home'),lessons:shell('lessons'),lesson:lessonView,book:shell('book'),maps:shell('maps'),terms:terms,games:shell('games'),game:shell('games'),quizzes:quizzes,quiz:quizRun,assess:shell('assess'),progress:progress,sheet:shell('sheet'),sheets:shell('sheets')};
+var routes={home:shell('home'),lessons:shell('lessons'),lesson:lessonView,book:shell('book'),maps:shell('maps'),terms:terms,comparisons:comparisons,games:shell('games'),game:shell('games'),quizzes:quizzes,quiz:quizRun,assess:shell('assess'),progress:progress,sheet:shell('sheet'),sheets:shell('sheets')};
 var NAVMAP={lesson:'lessons',quiz:'quizzes',game:'games',sheet:'sheets'};
 var CUR=null; /* عارض الدرس المسجّل المعروض حاليًا */
 function unmountCur(){if(CUR&&CUR.def&&typeof CUR.def.unmount==='function'){try{CUR.def.unmount()}catch(e){if(window.console)console.error(e)}}CUR=null}
@@ -88,7 +88,7 @@ function legacyLesson(l,id,tab){
     K.miniBook(box,l.pages[0],l.pages[1]);
   }else if(tab==='terms'){
     var ts=l.terms||[];
-    box.innerHTML=ts.length?'<div class="grid g2">'+ts.map(function(t){return '<div class="card term"><b>'+t.t+'</b><p>'+t.d+'</p></div>'}).join('')+'</div>':'<div class="card"><p style="font-size:1.2rem">لا توجد مفاهيم مؤطرة في نص هذا الدرس؛ راجع <a href="#terms" style="color:var(--rust)">قائمة المصطلحات</a> كاملة.</p></div>';
+    box.innerHTML=ts.length?'<div class="grid g2">'+ts.map(function(t){return '<div class="card term"><b>'+t.t+'</b><p>'+t.d+'</p>'+(t.p?'<span class="muted">ص '+t.p+'</span>':'')+'</div>'}).join('')+'</div>':'<div class="card"><p style="font-size:1.2rem">لا توجد مفاهيم مؤطرة في نص هذا الدرس؛ راجع <a href="#terms" style="color:var(--rust)">قائمة المصطلحات</a> كاملة.</p></div>';
   }else if(tab==='test'){
     box.innerHTML='<div id="qz"></div>';runQuiz(document.getElementById('qz'),l.quiz,'L'+id,l.title);
   }else if(tab==='sheet'){
@@ -147,8 +147,26 @@ function terms(){
   var f='all',q='';
   $v.innerHTML='<div class="page-h"><h2>المصطلحات والمفاهيم</h2><span class="sub">تعريفات الكتاب كما وردت في الدروس</span></div><div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem;align-items:center"><input class="search" id="ts" placeholder="ابحث عن مصطلح..."><span class="chip on" data-f="all">الكل</span>'+U.map(function(u){return '<span class="chip" data-f="'+u.id+'">'+u.name+'</span>'}).join('')+'</div><div class="grid g3" id="tl"></div>';
   function draw(){var list=ALL_TERMS.filter(function(t){return (f==='all'||t.unit==f)&&(!q||t.t.indexOf(q)>-1||t.d.indexOf(q)>-1)});
-    document.getElementById('tl').innerHTML=list.map(function(t){var u=unit(t.unit);return '<div class="card term" style="--uc:'+u.color+'"><b>'+t.t+'</b><p>'+t.d+'</p><a class="muted" href="#lesson/'+t.lid+'">'+u.name+' • '+lesson(t.lid).n+'</a></div>'}).join('')||'<p>لا توجد نتائج.</p>'}
+    document.getElementById('tl').innerHTML=list.map(function(t){var u=unit(t.unit);return '<div class="card term" style="--uc:'+u.color+'"><b>'+t.t+'</b><p>'+t.d+'</p><a class="muted" href="#lesson/'+t.lid+'">'+u.name+' • '+lesson(t.lid).n+(t.p?' • ص '+t.p:'')+'</a></div>'}).join('')||'<p>لا توجد نتائج.</p>'}
   document.getElementById('ts').oninput=function(){q=this.value.trim();draw()};
+  [].forEach.call($v.querySelectorAll('[data-f]'),function(c){c.onclick=function(){f=c.getAttribute('data-f');[].forEach.call($v.querySelectorAll('[data-f]'),function(x){x.classList.toggle('on',x===c)});draw()}});
+  draw();
+}
+
+
+/* ---------------- comparisons ---------------- */
+function comparisons(){
+  var C=window.COMPARISONS||[],f='all',q='';
+  $v.innerHTML='<div class="page-h"><h2>المقارنات</h2><span class="sub">مخططات وجداول الكتاب كما وردت في الدروس</span></div><div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem;align-items:center"><input class="search" id="cs" placeholder="ابحث في المقارنات..."><span class="chip on" data-f="all">الكل</span>'+U.map(function(u){return '<span class="chip" data-f="'+u.id+'">'+u.name+'</span>'}).join('')+'</div><div class="grid g1" id="cl"></div>';
+  function body(c){
+    if(c.kind==='table'){
+      return '<div class="cmp-intro">'+esc(c.intro||'')+'</div><table class="cmp-table"><thead><tr>'+c.headers.map(function(h){return '<th>'+esc(h)+'</th>'}).join('')+'</tr></thead><tbody>'+c.rows.map(function(r){return '<tr>'+r.map(function(cell){return '<td>'+esc(cell)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>';
+    }
+    return '<div class="cmp-intro">'+esc(c.intro||'')+'</div><div class="cmp-cols">'+c.cols.map(function(col){return '<div class="cmp-col"><h3>'+esc(col.h)+'</h3><p>'+esc(col.d||'')+'</p>'+(col.items&&col.items.length?'<ul>'+col.items.map(function(it){return '<li>'+esc(it)+'</li>'}).join('')+'</ul>':'')+'</div>'}).join('')+'</div>';
+  }
+  function draw(){var list=C.filter(function(c){var blob=(c.title||'')+(c.intro||'')+JSON.stringify(c.cols||[])+JSON.stringify(c.rows||[]);return (f==='all'||c.unit==f)&&(!q||blob.indexOf(q)>-1)});
+    document.getElementById('cl').innerHTML=list.map(function(c){var u=unit(c.unit),l=lesson(c.lid);return '<div class="card cmp-card" style="--uc:'+u.color+'"><b>'+esc(c.title)+'</b>'+body(c)+'<a class="muted" href="#lesson/'+c.lid+'">'+u.name+' • '+(l?l.n:'')+(c.page?' • ص '+c.page:'')+'</a></div>'}).join('')||'<p>لا توجد نتائج.</p>'}
+  document.getElementById('cs').oninput=function(){q=this.value.trim();draw()};
   [].forEach.call($v.querySelectorAll('[data-f]'),function(c){c.onclick=function(){f=c.getAttribute('data-f');[].forEach.call($v.querySelectorAll('[data-f]'),function(x){x.classList.toggle('on',x===c)});draw()}});
   draw();
 }
