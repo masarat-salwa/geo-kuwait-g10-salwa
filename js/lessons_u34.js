@@ -1,7 +1,7 @@
 /* الجغرافيا (SS 101) — دروس الوحدتين الثالثة والرابعة بأسلوب سردي (scrollytelling).
    ملف مستقل: يسجّل الدروس عبر window.GEO_LESSONS_QUEUE ولا يغيّر ملفات الزملاء.
    JS خالص بلا مكتبات، يعمل دون اتصال عبر file://. كل الأصناف تبدأ بـ g34.
-   إعداد: أ. بروج م. شعيب */
+   إعداد: أ. بروج م. شعيب — مديرة المدرسة: أ. شريفة الصقر */
 (function(){
   "use strict";
   var ASSET = function(p){ return (window.ASSETS && window.ASSETS[p]) || p; };
@@ -427,7 +427,7 @@
       '<h2 class="h2 rv">تأكد من <span class="acc">فهمك</span></h2><p class="lead rv">اضغط <b>+</b> لفتح السؤال، ثم اختر إجابتك أو اكشف الحل. الأسئلة بعناوين أنشطة الكتاب وتقويم الوحدة، والخيارات تُخلط في كل مرة.</p>'+
       '<div class="g34-qa"></div>'+
       '<div class="endnav"><a href="#book/'+pg[0]+'" data-book="'+pg[0]+'">صفحات الدرس في الكتاب (ص '+pg[0]+' – '+pg[1]+')</a><a href="#sheet/'+L.id+'">ورقة العمل</a><a href="#lesson/'+L.id+'/test">اختبر نفسك</a><button type="button" class="pri" data-next>الدرس التالي ←</button></div>'+
-      '<p class="credit">إعداد: أ. بروج م. شعيب</p></div></section>'; };
+      '<p class="credit">إعداد: أ. بروج م. شعيب — مديرة المدرسة: أ. شريفة الصقر<span class="credit-supervision" hidden></span></p></div></section>'; };
   /* إحداثيات الخريطة الأساسية (map_base 1600×1191) من خطوط الطول ودوائر العرض */
   function KB(lat,lon){ return [(347+(lon-47)*640)/1600,(146+(30-lat)*663)/1191]; }
   function P(xy,label,dir,sub){ return [xy[0],xy[1],label,dir||"n",sub||""]; }

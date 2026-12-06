@@ -34,7 +34,7 @@ function paper(m, key){
   if(m.tf) x += '<h5>'+SEC[si++]+': ضع علامة (✓) أمام العبارة الصحيحة وعلامة (✗) أمام العبارة غير الصحيحة:</h5><ol>'+m.tf.map(function(t){ return '<li>( '+(key?'<span class="ans">'+(t.t?'✓':'✗')+'</span>':'&nbsp;&nbsp;&nbsp;')+' ) '+t.s+(key&&!t.t?' <span class="ans">← '+t.a+'</span>':'')+'</li>'; }).join('')+'</ol>';
   if(m.mcq.length) x += '<h5>'+SEC[si++]+': ظلّل الخيار الصحيح من بين الخيارات التي تلي كل عبارة:</h5><ol>'+m.mcq.map(function(q){ return '<li>'+q.q+'<div class="opts-p">'+q.o.map(function(o){ return '<span'+(key&&o===q.a?' class="ans"':'')+'>'+o+'</span>'; }).join('')+'</div></li>'; }).join('')+'</ol>';
   if(m.why.length) x += '<h5>'+SEC[si++]+': علّل لما يلي:</h5><ol><li>'+m.why[0]+'</li></ol><div class="lines"></div><div class="lines"></div>';
-  x += '<div class="ws-foot"><span>ثانوية سلوى - نظام المسارات</span><span>إعداد: أ. بروج م. شعيب</span></div></div>';
+  x += '<div class="ws-foot"><span>ثانوية سلوى - نظام المسارات</span><span>إعداد: أ. بروج م. شعيب</span><span>مديرة المدرسة: أ. شريفة الصقر</span><span class="credit-supervision" hidden></span></div></div>';
   return x;
 }
 function a4(m, key){ var p = paper(m, key); return '<div class="a4">'+p+'<div class="cut">✂ قُصّ هنا</div>'+p+'</div>'; }

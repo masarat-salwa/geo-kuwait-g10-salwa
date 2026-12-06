@@ -2,7 +2,7 @@
    صفحات درس بأسلوب السرد بالتمرير (مشاهد مثبتة يقودها التمرير أو زر «شغّل»).
    JS خالص بدون مكتبات، يعمل دون اتصال عبر file://. كل العناصر داخل .g12
    التسجيل: (window.GEO_LESSONS_QUEUE = window.GEO_LESSONS_QUEUE || []).push([id, {mount, unmount}])
-   إعداد: أ. بروج م. شعيب */
+   إعداد: أ. بروج م. شعيب — مديرة المدرسة: أ. شريفة الصقر */
 (function(){
 "use strict";
 var A="assets/lessons/u12/", LI="assets/img/lessons/";
@@ -100,7 +100,7 @@ function checkHtml(D,l){
   var qz=(l.quiz||[]).slice(0,6);
   if(qz.length){h+='<details><summary><span><em>اختبر نفسك:</em> أسئلة سريعة (الخيارات تتغير كل مرة)</span></summary><div class="ans"><div class="g12-mcq">'+qz.map(function(q,i){return '<div data-q="'+i+'"><div class="q">'+(i+1)+'. '+q.q+'</div><div class="os">'+shuffle(q.o).map(function(o){return '<button type="button" data-ok="'+(o===q.o[0]?1:0)+'">'+o+'</button>';}).join("")+'</div></div>';}).join("")+'</div></div></details>';}
   h+='</div><div class="g12-foot"><button type="button" data-book="'+l.pages[0]+'">📖 صفحات الكتاب</button><a href="#lesson/'+l.id+'/test">✍️ اختبر نفسك</a><a href="#sheet/'+l.id+'">🖨 ورقة العمل</a><button type="button" class="pri" data-next>الدرس التالي ←</button></div>'+
-   (D.fix&&D.fix.length?'<p class="g12-credit">ملاحظة تصحيح من الكتاب: '+D.fix.join(" • ")+'</p>':'')+'<p class="g12-credit">إعداد: أ. بروج م. شعيب</p></div></section>';
+   (D.fix&&D.fix.length?'<p class="g12-credit">ملاحظة تصحيح من الكتاب: '+D.fix.join(" • ")+'</p>':'')+'<p class="g12-credit">إعداد: أ. بروج م. شعيب — مديرة المدرسة: أ. شريفة الصقر<span class="credit-supervision" hidden></span></p></div></section>';
   return h;}
 function build(D,l,st){
   var h=heroHtml(D,l),open=false;
