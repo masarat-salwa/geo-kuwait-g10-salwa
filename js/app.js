@@ -126,7 +126,7 @@ function runQuiz(el,items,key,title){
   draw();
 }
 function quizzes(){
-  var h='<div class="page-h"><h2>الاختبارات</h2><span class="sub">اختبار سريع لكل درس ولكل وحدة • الخيارات تتبدّل في كل محاولة</span></div><div class="grid g2">';
+  var h='<div class="page-h"><h2>الاختبارات</h2><span class="sub">اختبار سريع من بنك الأسئلة الرسمي 2026-2027 لكل درس ولكل وحدة • الخيارات تتبدّل في كل محاولة</span></div><div class="grid g2">';
   U.forEach(function(u){
     var b=S.quiz['U'+u.id];
     h+='<div class="card unit-card" style="--uc:'+u.color+'"><h3>'+u.name+': '+u.title+'</h3><a class="btn" style="background:'+u.color+';box-shadow:none;margin:.4rem 0 .8rem" href="#quiz/u'+u.id+'">اختبار الوحدة كاملة'+(b?' • أفضل نتيجة <span class="num">'+b.s+'/'+b.t+'</span>':'')+'</a>';

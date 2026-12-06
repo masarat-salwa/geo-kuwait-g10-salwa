@@ -94,11 +94,10 @@ function heroHtml(D,l){
    '<div class="chips">'+h.chips.map(function(c){return '<div class="g12-glass g12-chip"><span class="num"><span class="g12-cnt" data-to="'+c[0]+'">'+c[0]+'</span>'+(c[1]?'<em>'+c[1]+'</em>':'')+'</span><span class="l">'+c[2]+'</span></div>';}).join("")+'</div></div>'+
    '<button type="button" class="g12-cta" data-go>ابدأ الدرس ↓</button></div></section>';}
 function checkHtml(D,l){
-  var h='<section class="g12-check"><div class="g12-sec" style="padding-top:0"><h2 class="g12-h2"><small>الممارسات</small>تأكد من <span class="g12-ac">فهمك</span></h2><p class="g12-lead">أنشطة الكتاب بعناوينها؛ فكّر في الإجابة أولًا ثم افتح البطاقة.</p><div class="g12-acc">';
+  var h='<section class="g12-check"><div class="g12-sec" style="padding-top:0"><h2 class="g12-h2"><small>الممارسات</small>تأكد من <span class="g12-ac">فهمك</span></h2><p class="g12-lead">أنشطة الكتاب بعناوينها، وأسئلة بنك الأسئلة الرسمي 2026-2027 المرتبطة بصفحات الدرس؛ فكّر في الإجابة أولًا ثم افتح البطاقة أو اختر الإجابة.</p><div class="g12-acc">';
   D.acts.forEach(function(a){var ans=Array.isArray(a.a)?'<ul>'+shuffle(a.a).map(function(x){return '<li>'+md(x)+'</li>';}).join("")+'</ul>':md(a.a);
     h+='<details><summary><span><em>'+a.n+'</em> '+md(a.q)+'</span></summary><div class="ans"><strong>إجابة نموذجية: </strong>'+ans+'</div></details>';});
-  var qz=(l.quiz||[]).slice(0,6);
-  if(qz.length){h+='<details><summary><span><em>اختبر نفسك:</em> أسئلة سريعة (الخيارات تتغير كل مرة)</span></summary><div class="ans"><div class="g12-mcq">'+qz.map(function(q,i){return '<div data-q="'+i+'"><div class="q">'+(i+1)+'. '+q.q+'</div><div class="os">'+shuffle(q.o).map(function(o){return '<button type="button" data-ok="'+(o===q.o[0]?1:0)+'">'+o+'</button>';}).join("")+'</div></div>';}).join("")+'</div></div></details>';}
+  h+='<div class="g12-bankqa" data-lid="'+l.id+'"></div>';
   h+='</div><div class="g12-foot"><button type="button" data-book="'+l.pages[0]+'">📖 صفحات الكتاب</button><a href="#lesson/'+l.id+'/test">✍️ اختبر نفسك</a><a href="#sheet/'+l.id+'">🖨 ورقة العمل</a><button type="button" class="pri" data-next>الدرس التالي ←</button></div>'+
    (D.fix&&D.fix.length?'<p class="g12-credit">ملاحظة تصحيح من الكتاب: '+D.fix.join(" • ")+'</p>':'')+'<p class="g12-credit">إعداد: أ. بروج م. شعيب · مديرة المدرسة: أ. شريفة الصقر<span class="credit-supervision" hidden></span></p></div></section>';
   return h;}
@@ -120,6 +119,8 @@ function mount(D,el,ctx){
   var root=document.createElement("div");root.className="g12 u"+D.unit;root.setAttribute("dir","rtl");
   root.innerHTML=build(D,l,st);
   el.innerHTML="";el.appendChild(root);
+  var bq=root.querySelector(".g12-bankqa");
+  if(bq && window.BANK && window.BANK.mountQA) window.BANK.mountQA(bq, l.id);
   function book(n){if(ctx.openBookPage)ctx.openBookPage(n);else location.hash="#book/"+n;}
   /* ---- القياسات: الشريط العلوي والسفلي ---- */
   function layout(){

@@ -435,7 +435,7 @@
   H.end=function(L,kick){
     var pg=L.pages||[0,0];
     return '<section class="band band-cream g34-end"><div class="in"><div class="kick">'+(kick||"أنت الجغرافي")+'</div>'+
-      '<h2 class="h2 rv">تأكد من <span class="acc">فهمك</span></h2><p class="lead rv">اضغط <b>+</b> لفتح السؤال، ثم اختر إجابتك أو اكشف الحل. الأسئلة بعناوين أنشطة الكتاب وتقويم الوحدة، والخيارات تُخلط في كل مرة.</p>'+
+      '<h2 class="h2 rv">تأكد من <span class="acc">فهمك</span></h2><p class="lead rv">اضغط <b>+</b> لفتح السؤال، ثم اختر إجابتك أو اكشف الحل. الأسئلة من بنك الأسئلة الرسمي 2026-2027 المرتبطة بصفحات الدرس، والخيارات تُخلط في كل مرة.</p>'+
       '<div class="g34-qa"></div>'+
       '<div class="endnav"><a href="#book/'+pg[0]+'" data-book="'+pg[0]+'">صفحات الدرس في الكتاب (ص '+pg[0]+' – '+pg[1]+')</a><a href="#sheet/'+L.id+'">ورقة العمل</a><a href="#lesson/'+L.id+'/test">اختبر نفسك</a><button type="button" class="pri" data-next>الدرس التالي ←</button></div>'+
       '<p class="credit">إعداد: أ. بروج م. شعيب · مديرة المدرسة: أ. شريفة الصقر<span class="credit-supervision" hidden></span></p></div></section>'; };
@@ -1038,7 +1038,7 @@
         var root=el.firstChild, $=function(s){return root.querySelector(s);}, $$=function(s){return [].slice.call(root.querySelectorAll(s));};
         var timers=[], ls=[];
         function on(t,ev,fn,o){ t.addEventListener(ev,fn,o||false); ls.push([t,ev,fn,o||false]); }
-        var qa=(def.qa?def.qa(L):[]); buildQA($(".g34-qa"),qa);
+        if(window.BANK && window.BANK.mountQA){ window.BANK.mountQA($(".g34-qa"), L.id); } else { var qa=(def.qa?def.qa(L):[]); buildQA($(".g34-qa"),qa); }
         /* روابط الكتاب وورقة العمل والدرس التالي */
         on(root,"click",function(e){
           var b=e.target.closest("[data-book]"); if(b){ e.preventDefault(); var n=+b.getAttribute("data-book"); if(ctx&&ctx.openBookPage) ctx.openBookPage(n); else location.hash="#book/"+n; return; }

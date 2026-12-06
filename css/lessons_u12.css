@@ -434,3 +434,30 @@
 .g12-dch .bars.many>div{width:50px}.g12-dch .bars.many i{width:22px}@media (max-width:760px){.g12-dch .bars.many>div{width:40px}.g12-dch .bars.many i{width:18px}}
 
 .g12-stage .map-key{position:absolute;left:12px;bottom:12px;z-index:5;max-width:min(46%,26rem);margin:0;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+
+/* أسئلة بنك الأسئلة في نهاية درس الوحدتين 1 و 2 */
+.g12-bankqa{margin:1.2rem 0 1.4rem;display:flex;flex-direction:column;gap:.7rem}
+.g12-bankqa .bk-qa{background:#fff;color:#1a2433;border-radius:1rem;overflow:hidden;box-shadow:0 .25rem .8rem rgba(0,0,0,.18)}
+.g12-bankqa .qa-h{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;cursor:pointer;font-family:inherit;color:#1a2433}
+.g12-bankqa .qa-tag{flex:0 0 auto;background:#0f3242;color:#fff;border-radius:999px;padding:.15rem .7rem;font-size:.78rem;font-weight:800}
+.g12-bankqa .qa-q{flex:1;font-weight:800;line-height:1.7}
+.g12-bankqa .qa-plus{flex:0 0 36px;height:36px;border-radius:50%;background:#0f3242;color:#fff;font-weight:300;font-size:26px;line-height:34px;text-align:center}
+.g12-bankqa .bk-qa.open .qa-plus{transform:rotate(45deg);background:#c45c26}
+.g12-bankqa .qa-p{display:none;padding:2px 16px 16px}
+.g12-bankqa .bk-qa.open .qa-p{display:block}
+.g12-bankqa .choices,.g12-bankqa .cls{display:grid;gap:8px;margin:6px 0}
+.g12-bankqa .choices{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.g12-bankqa .choices button,.g12-bankqa .cls button,.g12-bankqa .rev{font:inherit;font-weight:700;border:2px solid #dfe5f1;background:#f7f9fd;color:#1a2433;border-radius:14px;padding:8px 12px;cursor:pointer}
+.g12-bankqa .choices button.ok,.g12-bankqa .cls button.ok{background:#e3f6ea;border-color:#2a9d8f;color:#145c33}
+.g12-bankqa .choices button.bad,.g12-bankqa .cls button.bad{background:#ffe9e3;border-color:#d7263d;color:#8a1d07}
+.g12-bankqa .cls .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.g12-bankqa .cls .s{font-weight:700;margin-left:.4rem}
+.g12-bankqa .sol{display:none;margin-top:8px;border-inline-start:5px solid #2a9d8f;background:#f3fbf6;border-radius:10px;padding:8px 14px;font-weight:500}
+.g12-bankqa .sol.show{display:block}
+.g12-bankqa .sol ul,.g12-bankqa .sol ol{margin:.2em 0;padding-inline-start:1.3em}
+.g12-bankqa .sol table,.g12-bankqa .sol .as-tbl{border-collapse:collapse;width:100%;font-size:.9em}
+.g12-bankqa .sol td,.g12-bankqa .sol th{border:1.5px solid #cfe6d8;padding:4px 10px;vertical-align:top}
+.g12-bankqa .sol th{background:#e3f5ea;font-weight:800}
+.g12-bankqa .bk-map,.g12-bankqa .bk-photo{margin:.4rem 0}
+.g12-bankqa .bk-map img,.g12-bankqa .bk-photo img{max-width:100%;border-radius:.6rem}
+.g12-bankqa .bk-key{font-weight:700;color:#5c4a32;margin-top:.3rem}
