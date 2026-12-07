@@ -2,7 +2,7 @@
    صفحات درس بأسلوب السرد بالتمرير (مشاهد مثبتة يقودها التمرير أو زر «شغّل»).
    JS خالص بدون مكتبات، يعمل دون اتصال عبر file://. كل العناصر داخل .g12
    التسجيل: (window.GEO_LESSONS_QUEUE = window.GEO_LESSONS_QUEUE || []).push([id, {mount, unmount}])
-   إعداد: أ. بروج م. شعيب · مديرة المدرسة: أ. شريفة الصقر */
+   إعداد: أ. بروج م. شعيب · مديرة المدرسة: أ. شريفة الصقر */
 (function(){
 "use strict";
 var A="assets/lessons/u12/", LI="assets/img/lessons/";
@@ -99,7 +99,7 @@ function checkHtml(D,l){
     h+='<details><summary><span><em>'+a.n+'</em> '+md(a.q)+'</span></summary><div class="ans"><strong>إجابة نموذجية: </strong>'+ans+'</div></details>';});
   h+='<div class="g12-bankqa" data-lid="'+l.id+'"></div>';
   h+='</div><div class="g12-foot"><button type="button" data-book="'+l.pages[0]+'">📖 صفحات الكتاب</button><a href="#lesson/'+l.id+'/test">✍️ اختبر نفسك</a><a href="#sheet/'+l.id+'">🖨 ورقة العمل</a><button type="button" class="pri" data-next>الدرس التالي ←</button></div>'+
-   (D.fix&&D.fix.length?'<p class="g12-credit">ملاحظة تصحيح من الكتاب: '+D.fix.join(" • ")+'</p>':'')+'<p class="g12-credit">إعداد: أ. بروج م. شعيب · مديرة المدرسة: أ. شريفة الصقر<span class="credit-supervision" hidden></span></p></div></section>';
+   (D.fix&&D.fix.length?'<p class="g12-credit">ملاحظة تصحيح من الكتاب: '+D.fix.join(" • ")+'</p>':'')+'<p class="g12-credit">إعداد: أ. بروج م. شعيب · مديرة المدرسة: أ. شريفة الصقر<span class="credit-supervision" hidden></span></p></div></section>';
   return h;}
 function build(D,l,st){
   var h=heroHtml(D,l),open=false;
@@ -282,7 +282,7 @@ function mount(D,el,ctx){
     var items=JSON.parse(bx.getAttribute("data-sort")),pool=bx.querySelector(".pool"),msg=bx.querySelector(".msg"),sel=null,left=items.length;
     pool.innerHTML=shuffle(items.map(function(x,i){return i;})).map(function(i){return '<button type="button" class="it" data-i="'+i+'">'+items[i][0]+'</button>';}).join("");
     on(bx,"click",function(e){var it=e.target.closest(".pool .it");if(it){if(sel)sel.classList.remove("sel");sel=it;it.classList.add("sel");return;}
-      var bin=e.target.closest(".g12-bin");if(!bin||!sel)return;var k=+bin.getAttribute("data-bin"),i=+sel.getAttribute("data-i");
+      var bin=e.target.closest(".bin");if(!bin||!sel)return;var k=+bin.getAttribute("data-bin"),i=+sel.getAttribute("data-i");
       if(items[i][1]===k){sel.classList.remove("sel");sel.classList.add("ok");bin.querySelector(".got").appendChild(sel);sel=null;left--;msg.textContent=left?"صحيح! تابع.":"أحسنت! صنّفت كل المصادر تصنيفًا صحيحًا.";}
       else{sel.classList.remove("no");void sel.offsetWidth;sel.classList.add("no");msg.textContent="فكّر مرة أخرى: هل يعود المصدر إلى زمن الحدث نفسه؟";}});});
   /* رتّب */
@@ -667,7 +667,7 @@ reg({id:"2-4",unit:2,pages:[50,53],
   {n:"نشاط (4):",q:"ضع عنوانًا مناسبًا لمجموعة الكلمات الآتية: (التعليم - التأمينات الاجتماعية - الجيش الكويتي)",a:"**إنجازات الشيخ صباح السالم (أبو الجميع).**"}]
 });
 
-reg({id:"2-5",unit:2,pages:[54,58],
+reg({id:"2-5",unit:2,pages:[54,59],
  hero:{img:LI+"l2-5.jpg",h:"الكويت المعاصرة: *السيادة* والدبلوماسية",sub:"والعمل الإنساني",chips:[[2035,"","رؤية الكويت"],[2023,"م","تولّي الشيخ مشعل الحكم"],[6,"","إنجازات بارزة لسموه"]]},
  blocks:[
   {t:"p",big:1,x:"شهدت دولة الكويت في هذه المرحلة **استمرار مسيرة التنمية والتحديث**، وتعزيز مكانتها الإقليمية والدولية، وترسيخ ==قيم الوحدة الوطنية والهوية الكويتية==."},
