@@ -9,7 +9,7 @@ var FACTS = [
   {n:'9', u:'جزر', t:'الجزر الكويتية', d:'أكبرها بوبيان (نحو 5% من المساحة) وأصغرها قاروه.', x:72, y:35, z:1.9},
   {n:'685', u:'كم', t:'طول الحدود البرية والبحرية', d:'منفذ العبدلي مع العراق، والسالمي والنويصيب مع السعودية.', x:35, y:55, z:1.35},
   {n:'137', u:'م', t:'أعلى ارتفاع لهضبة الأحمدي تقريبًا', d:'سطح الكويت منبسط وينحدر تدريجيًا من الغرب إلى الشرق.', x:62, y:62, z:2},
-  {n:'1957', u:'م', t:'أول تعداد رسمي للسكان', d:'ومن خصائص السكان: العدد والعمر والجنس والجنسية والتوزيع الجغرافي.', x:58, y:44, z:2.2}
+  {n:'1957', u:'م', t:'أول تعداد رسمي للسكان', d:'من خصائص السكان: العدد والعمر والجنس والجنسية والتوزيع الجغرافي.', x:58, y:44, z:2.2}
 ];
 
 K.home = function(view){
@@ -24,7 +24,7 @@ K.home = function(view){
     '<div class="hm-dio" id="hmDio"></div><div class="hm-scroll" aria-hidden="true"><span></span>مرّر للأسفل</div></section>';
 
   html += '<section class="hm-stats">'+[[h.L.length,'درسًا مصوّرًا'],[(window.MAP_LAB||[]).length,'أنشطة خرائط'],[(K.GAMES||[]).length,'لعبة تعليمية'],[h.L.length,'ورقة عمل'],[window.BOOK.lastPage-window.BOOK.firstPage+1,'صفحة من الكتاب']].map(function(s){
-    return '<div class="hm-stat rv"><b class="num" data-count="'+s[0]+'">0</b><span>'+s[1]+'</span></div>'; }).join('')+'</section>';
+    return '<div class="hm-stat rv"><b class="num" data-count="'+s[0]+'">'+s[0]+'</b><span>'+s[1]+'</span></div>'; }).join('')+'</section>';
 
   /* قسم لاصق: الكويت في أرقام — الخريطة تقترب من كل معلومة أثناء التمرير */
   html += '<section class="hm-sticky" id="hmSt" style="--n:'+FACTS.length+'"><div class="hm-pin"><div class="hm-map"><img id="hmMap" alt="خريطة مظاهر السطح في دولة الكويت من الكتاب" src="'+K.a('assets/img/maps/surface.jpg')+'"><span class="hm-ring" id="hmRing"></span>'+(window.GEO_LEGEND?window.GEO_LEGEND.html('surface'):'')+'</div>'+
