@@ -445,7 +445,7 @@
       '<h2 class="h2 rv">تأكد من <span class="acc">فهمك</span></h2><p class="lead rv">اضغط <b>+</b> لفتح السؤال، ثم اختر إجابتك أو اكشف الحل. الأسئلة من بنك الأسئلة الرسمي 2026-2027 المرتبطة بصفحات الدرس، والخيارات تُخلط في كل مرة.</p>'+
       '<div class="g34-qa"></div>'+
       '<div class="endnav"><a href="#book/'+pg[0]+'" data-book="'+pg[0]+'">صفحات الدرس في الكتاب (ص '+pg[0]+' – '+pg[1]+')</a><a href="#sheet/'+L.id+'">ورقة العمل</a><a href="#lesson/'+L.id+'/test">اختبر نفسك</a><button type="button" class="pri" data-next>الدرس التالي ←</button></div>'+
-      '<p class="credit">إعداد: أ. بروج م. شعيب · المديرة: أ. شريفة الصقر<span class="credit-supervision" hidden></span></p></div></section>'; };
+      '<p class="credit">إعداد: أ. بروج م. شعيب · المديرة: أ. شريفة الصقر · المديرات المساعدات: أ. إيمان عبدالوهاب جاسم عبدالله / أ. معالي عواد حربي الحيص<span class="credit-supervision" hidden></span></p></div></section>'; };
   function P(xy,label,dir,sub){ return [xy[0],xy[1],label,dir||"n",sub||""]; }
   /* إحداثيات أشكال الكتاب بالنِّسب من قراءة الخريطة */
   function F19(x,y){ return [x/1024,y/763]; }
