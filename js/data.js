@@ -3,7 +3,7 @@
 window.BOOK = {
   title: "دولة الكويت المسيرة والكيان",
   course: "العلوم الاجتماعية - مقرر SS 101",
-  firstPage: 12, lastPage: 113
+  firstPage: 0, lastPage: 117 /* 0 = الغلاف الأمامي (صفحة PDF 1) … 117 = الغلاف الخلفي (صفحة PDF 118) */
 };
 
 window.UNITS = [

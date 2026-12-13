@@ -27,12 +27,12 @@
   window.GEO_LESSONS_QUEUE = { push: function(){ for(var i=0;i<arguments.length;i++){ var it=arguments[i]; if(it) api.register(it[0], it[1]); } return 0; }, length: 0 };
   if(q && q.length){ for(var i=0;i<q.length;i++){ if(q[i]) api.register(q[i][0], q[i][1]); } }
 
-  /* openBookPage(n): يفتح عارض الكتاب على صفحة الكتاب المطبوعة n (12..113).
+  /* openBookPage(n): يفتح عارض الكتاب على صفحة الكتاب المطبوعة n (0..117، الكتاب كاملًا من الغلاف إلى الغلاف).
      opts.pdf=true يعني أن n رقم صفحة ملف PDF (= صفحة الكتاب + 1). */
   window.openBookPage = function(n, opts){
     n = parseInt(n, 10);
     if(opts && opts.pdf) n = n - 1;
-    var B = window.BOOK || {firstPage:12, lastPage:113};
+    var B = window.BOOK || {firstPage:0, lastPage:117};
     if(!n || n < B.firstPage) n = B.firstPage;
     if(n > B.lastPage) n = B.lastPage;
     location.hash = "#book/" + n;
