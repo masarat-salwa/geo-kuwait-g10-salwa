@@ -73,10 +73,11 @@ function activity(v, A){
   score(); setStep(0);
 
   function runStage(){
+    var S = A.stages[st.stage];
+    /* سؤال الاستنتاج: تبقى النقاط المُجابة ظاهرة وقابلة للنقر فوق الخريطة (لا تبقى نقاط حمراء ميتة) */
+    if(!S){ tray.innerHTML=''; return conclusion(); }
     layer.innerHTML=''; tray.innerHTML=''; $('mlTL').innerHTML='';
     $('mlLegend').innerHTML=(window.GEO_LEGEND&&A.legendId)?window.GEO_LEGEND.html(A.legendId):'';
-    var S = A.stages[st.stage];
-    if(!S) return conclusion();
     prompt(st.stage+1, S.text);
     if(S.type==='drop') drop(S); else if(S.type==='pick') pick(S); else if(S.type==='mcq') mcqStage(S);
   }
@@ -119,19 +120,25 @@ function activity(v, A){
     if(S.timeline) $('mlTL').innerHTML = '<div class="ml-tl">'+qs.map(function(q,i){ return '<div class="ml-era" data-i="'+i+'"><i></i><span>'+q.era+'</span></div>'; }).join('')+'</div>';
     var k = 0, prev = null;
     function ask(){
-      if(k>=qs.length){ setTimeout(function(){ st.stage++; runStage(); }, 900); return; }
+      if(k>=qs.length){ [].forEach.call(layer.querySelectorAll('.ml-pt:not(.ok)'), function(e){ if(!pts[+e.getAttribute('data-i')].decoy) e.classList.add('seen'); }); setTimeout(function(){ st.stage++; runStage(); }, 900); return; }
       prompt(st.stage+1, qs[k].q);
       tray.innerHTML = '<div class="ml-tray-h">'+(S.path?'المحطة':'السؤال')+' <b class="num">'+(k+1)+'</b> من <b class="num">'+qs.length+'</b></div><div class="ml-prog"><i style="width:'+(k/qs.length*100)+'%"></i></div>';
       if(S.timeline) [].forEach.call($('mlTL').querySelectorAll('.ml-era'), function(e,i){ e.className='ml-era'+(i<k?' done':(i===k?' now':'')); });
     }
     [].forEach.call(layer.querySelectorAll('.ml-pt'), function(b){
-      b.onclick = function(){
-        if(k>=qs.length || b.classList.contains('ok')) return;
-        var p = pts[+b.getAttribute('data-i')], q = qs[k];
+      b.onclick = function(e){
+        /* مساحات اللمس الواسعة قد تتداخل: نعتمد أقرب نقطة فعلية لموضع اللمس */
+        if(e && e.clientX!=null){ var best=null, bd=1e9; [].forEach.call(layer.querySelectorAll('.ml-pt'), function(o){ var r=o.getBoundingClientRect(), d=Math.hypot(r.left+r.width/2-e.clientX, r.top+r.height/2-e.clientY); if(d<bd){ bd=d; best=o; } }); if(best && best!==b) return best.onclick(); }
+        var p = pts[+b.getAttribute('data-i')];
+        if(b.classList.contains('ok')){ var qd = qs.filter(function(x){ return x.a===p.a; })[0]||{}; info('<b>'+p.a+(qd.era?' • '+qd.era:'')+'</b>'+(qd.info||p.info?'<p>'+(qd.info||p.info)+'</p>':'')); return; }
+        if(k>=qs.length){ b.classList.add('seen'); info('<b>'+p.a+'</b>'+(p.info?'<p>'+p.info+'</p>':'')); return; }
+        var q = qs[k];
         if(p.a === q.a){
           b.classList.add('ok'); setStep(2);
-          if(S.path && prev){ var ln=document.createElementNS('http://www.w3.org/2000/svg','line');
-            ln.setAttribute('x1',prev.x); ln.setAttribute('y1',prev.y); ln.setAttribute('x2',p.x); ln.setAttribute('y2',p.y); ln.setAttribute('class','ml-route'); svg.appendChild(ln); }
+          if(S.path && prev){ /* يتبع خط سير الكتاب نفسه عبر نقاط وسيطة (via) بدل خط مستقيم */
+            var ln=document.createElementNS('http://www.w3.org/2000/svg','polyline');
+            ln.setAttribute('points', [[prev.x,prev.y]].concat(p.via||[], [[p.x,p.y]]).map(function(c){ return c[0]+','+c[1]; }).join(' '));
+            ln.setAttribute('class','ml-route'); svg.appendChild(ln); }
           if(S.path) prev = p;
           info('<b>'+p.a+(q.era?' • '+q.era:'')+'</b>'+(q.info||p.info?'<p>'+(q.info||p.info)+'</p>':''));
           if(!S.path && !S.timeline && !S.keep){ /* يبقى الاسم ظاهرًا */ }
