@@ -14,7 +14,7 @@ K.assess = function(view, u){
   u = parseInt(u,10);
   if(!AS[u]) return list(view);
   var A = AS[u], U = h.unit(u), qn = 0, sel = function(opts, a, cls){ qn++; return '<select class="as-sel '+(cls||'')+'" data-a="'+K.esc(a)+'"><option value="">اختر…</option>'+K.shuffle(opts).map(function(o){ return '<option>'+o+'</option>'; }).join('')+'</select>'; };
-  var html = '<div class="as" style="--uc:'+U.color+'"><div class="as-head"><div><span class="as-tag">'+U.name+' • '+U.title+'</span><h1>تقويم <span class="acc">'+U.name+'</span></h1><p>من بنك أسئلة المراجعة للعام 2026-2027 (مع الإجابات النموذجية). من ص <span class="num">'+A.pages[0]+'</span> إلى <span class="num">'+A.pages[1]+'</span>. الخيارات تتبدّل في كل مرة.</p></div>'+
+  var html = '<div class="as" style="--uc:'+U.color+'"><div class="as-head"><div><span class="as-tag">'+U.name+' • '+U.title+'</span><h1>تقويم <span class="acc">'+U.name+'</span></h1><p>أسئلة إثرائية على نمط الكتاب من بنك أسئلة المراجعة للعام 2026-2027 (مع الإجابات النموذجية) — ليست بنكًا رسميًا. من ص <span class="num">'+A.pages[0]+'</span> إلى <span class="num">'+A.pages[1]+'</span>. الخيارات تتبدّل في كل مرة.</p></div>'+
     '<div class="as-head-b"><button class="btn" id="asBk">📖 صفحات الوحدة في الكتاب</button><button class="btn ghost" id="asNew">↻ ترتيب جديد</button></div></div>';
   html += '<section class="as-part"><h2>الأسئلة الموضوعية:</h2>';
   A.obj.forEach(function(s){
@@ -82,7 +82,7 @@ K.assess = function(view, u){
 
 function list(view){
   var h = H();
-  var html = K.banner({img:'assets/img/home_hero.jpg', kicker:'بنك أسئلة المراجعة 2026-2027 • تصحيح فوري', t1:'تقويم', acc:'الوحدات', sub:'لكل وحدة تقويم تفاعلي من بنك أسئلة المراجعة (الوحدات 1–4): أسئلة موضوعية تُصحَّح على الشاشة، وأسئلة مقالية مع إجابات نموذجية وإحالات إلى صفحات الكتاب.', stats:[[4,'وحدات'],[h.L.length,'درسًا']]});
+  var html = K.banner({img:'assets/img/home_hero.jpg', kicker:'بنك أسئلة المراجعة 2026-2027 • تصحيح فوري', t1:'تقويم', acc:'الوحدات', sub:'لكل وحدة تقويم تفاعلي بأسئلة إثرائية على نمط الكتاب من بنك أسئلة المراجعة (الوحدات 1–4) — ليست بنكًا رسميًا: أسئلة موضوعية تُصحَّح على الشاشة، وأسئلة مقالية مع إجابات نموذجية وإحالات إلى صفحات الكتاب.', stats:[[4,'وحدات'],[h.L.length,'درسًا']]});
   html += '<div class="as-list">'+h.U.map(function(u){ var r = h.S.quiz['A'+u.id];
     return '<a class="as-card rv" href="#assess/'+u.id+'" style="--uc:'+u.color+'"><span class="as-num num">'+u.id+'</span><div><span class="as-tag">'+u.name+'</span><h3>'+u.title+'</h3><p>بنك أسئلة المراجعة 2026-2027'+(r?' • آخر نتيجة: <b class="num">'+r.s+' / '+r.t+'</b>':'')+'</p></div><span class="as-go">ابدأ ←</span></a>'; }).join('')+'</div>';
   view.innerHTML = html; K.countUp(view); K.reveal(view);
