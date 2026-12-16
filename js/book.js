@@ -16,13 +16,13 @@ function whereIs(p){
 K.book = function(view, p){
   var h = H(), B = window.BOOK, min = B.firstPage, max = B.lastPage, zoom = 1;
   p = parseInt(p,10); if(!p || p<min) p = min; if(p>max) p = max;
-  var opts = '<option value="'+min+'">الغلاف الأمامي</option><option value="12">الغلاف الداخلي والمقدمة (ص 12)</option>';
+  var opts = '<option value="'+min+'">الغلاف الأمامي</option><option value="10">الفهرس (ص 10)</option><option value="11">المقدمة (ص 11)</option>';
   h.U.forEach(function(u){
     opts += '<optgroup label="'+u.name+': '+u.title+'"><option value="'+u.pages[0]+'">بداية '+u.name+' (ص '+u.pages[0]+')</option>';
     h.lessonsOf(u.id).forEach(function(l){ opts += '<option value="'+l.pages[0]+'">'+l.n+': '+l.title+' (ص '+l.pages[0]+')</option>'; });
     opts += '<option value="'+u.evalPages[0]+'">تقويم '+u.name+' (ص '+u.evalPages[0]+')</option></optgroup>';
   });
-  opts += '<option value="'+max+'">الغلاف الخلفي</option>';
+  opts += '<option value="114">المصادر والمراجع (ص 114)</option><option value="'+max+'">الغلاف الخلفي</option>';
   view.innerHTML = '<div class="bk" id="bk"><div class="bk-bar">'+
     '<select id="bkJ" class="bk-sel" aria-label="انتقل إلى درس">'+opts+'</select>'+
     '<div class="bk-nav"><button class="bk-b" id="bkP" title="الصفحة السابقة" aria-label="السابقة">→</button>'+

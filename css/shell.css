@@ -642,3 +642,13 @@ body.home .sitefoot{display:none}
 .ml-pt.seen .ml-pl{display:block;background:rgba(90,60,30,.85)}
 .ml-route{fill:none;stroke-linejoin:round}
 .dio-layer.on{pointer-events:none}.dio-layer.on .dio-spot{pointer-events:auto}
+
+/* مشروع الوحدة (كتاب ص 34) */
+.lg-proj{margin:0 0 18px;border:2px solid var(--uc,#2a9d8f);border-radius:16px;background:#fffdf6;overflow:hidden}
+.lg-proj summary{cursor:pointer;padding:14px 18px;font-weight:800;font-size:1.05rem;color:#1d3557;list-style-position:inside}
+.lg-proj summary .lg-pg{font-weight:500;font-size:.85rem;color:#6b7280}
+.lg-proj-b{padding:0 20px 18px;line-height:1.9}
+.lg-proj-b h4{margin:12px 0 4px;color:var(--uc,#2a9d8f);font-size:1rem}
+.lg-proj-b ol{margin:0;padding-inline-start:22px}
+.lg-proj-b p{margin:0}
+.lg-proj-b .chip{display:inline-block;margin-top:12px}

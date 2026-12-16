@@ -94,7 +94,7 @@ function heroHtml(D,l){
    '<div class="chips">'+h.chips.map(function(c){return '<div class="g12-glass g12-chip"><span class="num"><span class="g12-cnt" data-to="'+c[0]+'">'+c[0]+'</span>'+(c[1]?'<em>'+c[1]+'</em>':'')+'</span><span class="l">'+c[2]+'</span></div>';}).join("")+'</div></div>'+
    '<button type="button" class="g12-cta" data-go>ابدأ الدرس ↓</button></div></section>';}
 function checkHtml(D,l){
-  var h='<section class="g12-check"><div class="g12-sec" style="padding-top:0"><h2 class="g12-h2"><small>الممارسات</small>تأكد من <span class="g12-ac">فهمك</span></h2><p class="g12-lead">أنشطة الكتاب بعناوينها، وأسئلة بنك الأسئلة الرسمي 2026-2027 المرتبطة بصفحات الدرس؛ فكّر في الإجابة أولًا ثم افتح البطاقة أو اختر الإجابة.</p><div class="g12-acc">';
+  var h='<section class="g12-check"><div class="g12-sec" style="padding-top:0"><h2 class="g12-h2"><small>الممارسات</small>تأكد من <span class="g12-ac">فهمك</span></h2><p class="g12-lead">أنشطة الكتاب بعناوينها، وأسئلة بنك أسئلة المراجعة 2026-2027 المرتبطة بصفحات الدرس؛ فكّر في الإجابة أولًا ثم افتح البطاقة أو اختر الإجابة.</p><div class="g12-acc">';
   D.acts.forEach(function(a){var ans=Array.isArray(a.a)?'<ul>'+shuffle(a.a).map(function(x){return '<li>'+md(x)+'</li>';}).join("")+'</ul>':md(a.a);
     h+='<details><summary><span><em>'+a.n+'</em> '+md(a.q)+'</span></summary><div class="ans"><strong>إجابة نموذجية: </strong>'+ans+'</div></details>';});
   h+='<div class="g12-bankqa" data-lid="'+l.id+'"></div>';
